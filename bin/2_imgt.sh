@@ -1,5 +1,5 @@
 #! /usr/bin/bash
-APP="uv --direcotry=/home/yuan/bio/antibody_omics run abomics"
+APP="uv --directory=/home/yuan/bio/antibody_omics run abomics"
 
 echo 'Data from IMGT/INN...'
 ${APP} inn
