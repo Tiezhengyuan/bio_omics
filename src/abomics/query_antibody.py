@@ -32,11 +32,11 @@ class QueryAntibody(QueryDb):
     def antibody_chains(self, pdb_group:int, groupby:list=None):
         query = f"""
             SELECT pdb_id, model_no, chain_id, first_chain_id, chain_no,
-                chain_type, relative_faa, chain_pdb
+                chain_type, relative_faa, relative_pdb
             FROM view_antibody
             WHERE pdb_group = {pdb_group}
                 AND relative_faa IS NOT NULL
-                AND chain_pdb IS NOT NULL
+                AND relative_pdb IS NOT NULL
         ;"""
         rows = self.list_data(query)
         df = pd.DataFrame(rows)
@@ -56,11 +56,11 @@ class QueryAntibody(QueryDb):
     
     def target_chains(self, pdb_group:int):
         query = f"""
-            SELECT pdb_id, model_no, chain_id, chain_no, relative_faa, chain_pdb
+            SELECT pdb_id, model_no, chain_id, chain_no, relative_faa, relative_pdb
             FROM view_pdb_chain
             WHERE pdb_group = {pdb_group}
                 AND relative_faa IS NOT NULL
-                AND chain_pdb IS NOT NULL
+                AND relative_pdb IS NOT NULL
                 AND chain_id NOT IN (
                     SELECT chain_id FROM view_antibody
                 )
