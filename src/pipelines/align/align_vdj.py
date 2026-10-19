@@ -5,7 +5,7 @@ requirments:
     - aligner blastp is ready.
     - database for igblastp and blastp alignment is ready
 example: 
-    - parallel -j8 abomics align_vdj ::: {0..241}
+    - parallel -j8 abomics align_vdj ::: {0..258}
     - abomics align_vdj 0
 functions:
     - igblastp against IMGT v-region

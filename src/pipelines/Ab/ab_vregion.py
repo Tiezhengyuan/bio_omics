@@ -9,7 +9,7 @@ function:
     - parse alignments and insert data into table ab_vregion
 '''
 
-from ..ab_helper import *
+from src.ab_helper import *
 from bioomics import ParseIgblast
 
 @header

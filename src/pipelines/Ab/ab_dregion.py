@@ -9,7 +9,7 @@ function:
     - parase alignment and insert D-region into table ab_dregion
 '''
 
-from ..ab_helper import *
+from src.ab_helper import *
 from bioomics import ParseBlastXml
 
 @header

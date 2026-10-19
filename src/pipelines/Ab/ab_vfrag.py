@@ -9,7 +9,7 @@ function:
     - parse alignments and insert FRs and CDRs of V-region into table ab_vfrag
 '''
 
-from ..ab_helper import *
+from src.ab_helper import *
 from bioomics import ParseIgblast
 
 @header

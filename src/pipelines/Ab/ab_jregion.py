@@ -9,7 +9,7 @@ function:
     - parase alignment and insert J-region into table ab_jregion
 '''
 
-from ..ab_helper import *
+from src.ab_helper import *
 from bioomics import ParseBlastXml
 
 @header
@@ -18,7 +18,7 @@ def retrieve(params, meta):
     max_id = min_id + int(params['chunk_size'])
     table_name = params['table_name']
     query = f"""
-        SELECT d_aln FROM ab_vdj
+        SELECT j_aln FROM ab_vdj
         WHERE seq_id >= {min_id} AND seq_id < {max_id}
             AND seq_id NOT IN (
                 SELECT query_id FROM {table_name}
@@ -27,7 +27,7 @@ def retrieve(params, meta):
     rows = QueryComplex(params['verbose']).list_data(query)
     meta['rows'] = len(rows)
     for row in rows:
-        row['aln_file'] = os.path.join(params['output_protein_dir'], row['d_aln'])
+        row['aln_file'] = os.path.join(params['output_protein_dir'], row['j_aln'])
         if os.path.isfile(row['aln_file']):
             yield row
 

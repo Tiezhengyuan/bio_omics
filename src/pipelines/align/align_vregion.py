@@ -4,7 +4,7 @@ requirements:
     - table meta_faa
     - igblastp ready
 example:
-    - parallel -j8 abomics align_vregion ::: {0..241}
+    - parallel -j8 abomics align_vregion ::: {0..258}
     - abomics align_vregion 0
 function:
     - build table pdb and insert data into table align_vregion
@@ -54,12 +54,14 @@ def align_vregion(row_iter, params, meta):
             }
             if 'allele_name' in hit:
                 allele_name, specie = hit['allele_name'].split('|')
+                gene_name = allele_name.split('*')[0]
+                gene_family = gene_name.split('-')[0]
                 region_names = [i.replace('-IMGT', '') for i in hit.get('region_names', [])]
                 item.update({
                     'allele_name': allele_name,
                     'specie': specie,
-                    'gene_name': hit['gene_name'],
-                    'gene_family': hit['gene_family'],
+                    'gene_name': gene_name,
+                    'gene_family': gene_family,
                     'chain_type': hit['chain_type'].upper(),
                     'isotype': hit['isotype'].upper(), 
                     'evalue': float(hit['e-value']),

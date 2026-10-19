@@ -13,7 +13,7 @@ functions:
 '''
 
 from src.ab_helper import *
-from bomics import ProcessIgblast, ProcessBlast, ProcessFasta
+from bioomics import ProcessIgblast, ProcessBlast, ProcessFasta
 
 @header
 def retrieve(params, meta):
@@ -59,7 +59,7 @@ def run(rows, params, meta):
         outfile_name = f"{seq_id}.vregion.igblastp{outfmt}"
         aln_file = outdir / outfile_name
         if params['overwrite'] or not aln_file.is_file():
-            c = ProcessIgblast(params['igblast_bin'], None, params['verbose'])
+            c = ProcessIgblast(params['igblast_dir'], params['verbose'])
             status = c.igblastp(query_fa, params['db_vregion'], aln_file, outfmt)
             meta[f'vregion_{status}'] += 1
         else:
@@ -100,7 +100,7 @@ if __name__ == "__main__":
     params.update({
         'overwrite': False,
         'chunk_size': 10_000,
-        'igblast_bin': os.getenv("igblast_bin"),
+        'igblast_dir': Path(os.getenv("igblast_dir")),
         'db_vregion': os.getenv("db_vregion"),
         'db_dregion': os.getenv("db_dregion"),
         'db_jregion': os.getenv("db_jregion"),

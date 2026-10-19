@@ -4,7 +4,7 @@ requirements:
     - table meta_faa
     - igblastp ready
 example:
-    - parallel -j8 abomics align_vfrag ::: {0..241}
+    - parallel -j8 abomics align_vfrag ::: {0..258}
     - abomics align_vfrag 0
 function:
     - build table pdb and insert FRs and CDRs of V-region into table align_vfrag

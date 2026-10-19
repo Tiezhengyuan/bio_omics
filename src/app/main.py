@@ -34,7 +34,7 @@ pool = {
     'sabdab_chain': 'other.sabdab_chain',
     'abybank': 'other.abybank',
     
-    # antibody numbering
+    # antibody numbering of PDB chains
     'align_vdj': 'align.align_vdj',
     'align_vfrag': 'align.align_vfrag',
     'align_vregion': 'align.align_vregion',
@@ -42,6 +42,13 @@ pool = {
     'align_jregion': 'align.align_jregion',
     'label_antibody': 'align.label_antibody',
     # 'anarci': 'immune.anarci',
+
+    # antibody sequences (ABSD, IMGT-INN)
+    'ab_vdj': 'Ab.ab_vdj',
+    'ab_vfrag': 'Ab.ab_vfrag',
+    'ab_vregion': 'Ab.ab_vregion',
+    'ab_dregion': 'Ab.ab_dregion',
+    'ab_jregion': 'Ab.ab_jregion',
 
     #epitope
     'pdb_epi': 'epitope.pdb_epi',
