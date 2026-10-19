@@ -12,6 +12,8 @@ class TestParseImgtAnnot(TestCase):
 
     def setUp(self):
         self.data_dir = '/home/yuan/rawdata/IMGT/3Dstructure-DB/IMGT3DFlatFiles/'
+        if not os.path.isfile(os.path.join(self.data_dir, 'IMGT-MAB-9447.inn.gz')):
+            self.skipTest(f'IMGT 3Dstructure-DB data not available: {self.data_dir}')
         self.obj = {}
         for inn in ('9447', '8127', '10636', '10562', '12254', '10014', '11896'):
             file_name = f'IMGT-MAB-{inn}.inn.gz'
@@ -100,7 +102,8 @@ class TestParseImgtAnnot(TestCase):
         ['10562', '10562_H',
             'Chain ID                10562_H (10562H)',
             'V-DOMAIN      QSYDSS..LSGWVFGGGTKLTVL',],
-        ['8127', None, None, None],
+        ['8127', None, [], []],
+        ['9447', 'wrong id', [], []],
     )
     @unpack
     def test_chain_block(self, inn, chain_id, expect_first, expect_last):
@@ -161,6 +164,12 @@ class TestParseImgtAnnot(TestCase):
         assert result[0][-1] == 'AKMTSN.AFAFDYWGQGTLVTVSS'
         assert result[1][0] == 'IMGT domain description  V-LAMBDA'
         assert result[1][-1] == 'QSYDSS..LSGWVFGGGTKLTVL'
+
+        # blocks without V-DOMAIN lines yield no v-domain blocks
+        result = c.chain_vdomain_block([
+            'Chain ID                9447_H (9447H)',
+            'C-DOMAIN      CSVMHEA.LHNHYTQKSLSLSP...'])
+        assert result == []
 
         c = self.obj['12254']
         chain_block = c.chain_block('12254_H')

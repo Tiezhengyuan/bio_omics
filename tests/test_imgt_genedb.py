@@ -1,15 +1,20 @@
+'''
+pytest -s tests/test_imgt_genedb.py
+'''
 import os
 from unittest import TestCase
 from ddt import ddt, data, unpack
 from pprint import pprint
 
-from src.bioomics import ImgtGenedb
+from src.abomics import ImgtGenedb
 
 @ddt
 class TestImgtGenedb(TestCase):
 
     def setUp(self):
         data_dir = '/home/yuan/data/IMGT'
+        if not os.path.isdir(data_dir):
+            self.skipTest(f'IMGT GENE-DB data not available: {data_dir}')
         self.obj = ImgtGenedb(data_dir)
     
     def test_parse_genelist(self):

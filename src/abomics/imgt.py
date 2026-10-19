@@ -116,11 +116,14 @@ class Imgt:
         self.data = self.load_json(json_file)
         indir = self.imgt_dir / 'mAb-DB'
         text_iter = self.scan_text(indir)
-        self.retrieve_data(text_iter, self.parse_imgt)
-        self.retrieve_data(text_iter, self.parse_inn)
-        self.retrieve_data(text_iter, self.parse_name)
-        self.retrieve_data(text_iter, self.parse_product)
-        self.retrieve_data(text_iter, self.parse_clinical)
+        for abid, text in text_iter:
+            if not self.data.get(abid):
+                self.data[abid] = {}
+            for parser in (self.parse_inn, self.parse_name,
+                           self.parse_product, self.parse_clinical):
+                res = parser(text)
+                if res:
+                    self.data[abid].update(res)
         self.save_json(self.data, json_file)
 
     def parse_clinical(self, text) -> dict:

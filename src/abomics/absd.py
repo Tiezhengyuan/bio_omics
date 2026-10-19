@@ -57,7 +57,7 @@ class Absd(ProcessData):
     def get_records(self, specie_name, record_id):
         res = []
         for specie, path in self.scan_files('fasta'):
-            if specie == 'specie_name':
+            if specie == specie_name:
                 for record in self.scan_data(path):
                     if record_id in str(record.id):
                         res.append(record)

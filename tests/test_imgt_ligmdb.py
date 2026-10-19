@@ -1,10 +1,13 @@
+'''
+pytest -s tests/test_imgt_ligmdb.py
+'''
 import os
 from unittest import TestCase, skip
 from ddt import ddt, data, unpack
 from Bio.Seq import Seq
 # from Bio.SeqRecord import SeqRecord
 
-from src.bioomics import ImgtLigmdb
+from src.abomics.imgt_ligmdb import ImgtLigmdb
 
 TESTS_DIR = os.path.dirname(os.path.dirname(__file__))
 DATA_DIR = os.path.join(TESTS_DIR, 'data', 'IMGT')
@@ -13,8 +16,7 @@ DATA_DIR = os.path.join(TESTS_DIR, 'data', 'IMGT')
 class TestImgtLigmdb(TestCase):
 
     def setUp(self):
-        data_dir = '/home/yuan/data/IMGT'
-        self.obj = ImgtLigmdb(data_dir)
+        self.obj = ImgtLigmdb(DATA_DIR)
     
     @skip
     def test_A00673(self):
@@ -230,6 +232,38 @@ class TestImgtLigmdb(TestCase):
         aa_seq = Seq(nt_seq).translate()
         assert aa_seq == result['translation']
 
+    def test_parse_record_minimal(self):
+        # fixture-free regression test: parse a minimal EMBL-like record;
+        # all FH/FT lines live in a single XX-block as in real IMGT .dat files
+        block = [
+            ['ID   X00001; SV 1; linear; gDNA; STD; HUM; 60 BP.'],
+            ['DE   Homo sapiens rearranged gene for Ig heavy chain'],
+            ['FH   Key             Location/Qualifiers',
+             'FT   source          1..60',
+             'FT                   /organism="synthetic construct"',
+             'FT                   /mol_type="unassigned DNA"',
+             'FT                   /db_xref="taxon:32630"',
+             'FT   exon            8..>60',
+             'FT   intron          <1..7'],
+            ['SQ   Sequence 60 BP; 14 A; 13 C; 7 G; 11 T; 0 other;',
+             '     agctacagca gtggggcgca ggactgttga agccttcgga gaccctgtcc ctcacctgcg        60'],
+        ]
+        record = self.obj.parse_record(block)
+        assert record['id'] == ['X00001', 'SV 1', 'linear', 'gDNA', 'STD', 'HUM', '60 BP.']
+        assert record['description'] == 'Homo sapiens rearranged gene for Ig heavy chain'
+        assert record['features'] == [
+            {'name': 'source', 'start': '1', 'end': '60',
+                'organism': 'synthetic construct',
+                'mol_type': 'unassigned DNA',
+                'db_xref': 'taxon:32630'},
+            {'name': 'exon', 'start': '8', 'end': '>60'},
+            {'name': 'intron', 'start': '<1', 'end': '7'}
+        ]
+        assert record['sequence']['header'] == ['Sequence 60 BP', \
+            '14 A', '13 C', '7 G', '11 T', '0 other;']
+        assert len(record['sequence']['seq']) == 60
+
+    @skip
     def test_AF173903(self):
         infile = os.path.join(DATA_DIR, 'LIGM-DB', 'AF173903.dat')
         iter_block = self.obj.iter_imgt_dat(infile)
