@@ -9,6 +9,13 @@ if bioomics_path not in sys.path:
 
 from bioomics.database import QueryDb
 
+# columns of view_antibody / view_pdb_chain used for labeling,
+# keep the DataFrame usable when a pdb_group is out of scope (empty result)
+AB_CHAIN_COLS = ['pdb_id', 'model_no', 'chain_id', 'first_chain_id', 'chain_no',
+    'chain_type', 'relative_faa', 'relative_pdb']
+TARGET_CHAIN_COLS = ['pdb_id', 'model_no', 'chain_id', 'chain_no',
+    'relative_faa', 'relative_pdb']
+
 class QueryAntibody(QueryDb):
     def __init__(self, verbose:bool=False):
         super().__init__(verbose)
@@ -39,7 +46,7 @@ class QueryAntibody(QueryDb):
                 AND relative_pdb IS NOT NULL
         ;"""
         rows = self.list_data(query)
-        df = pd.DataFrame(rows)
+        df = pd.DataFrame(rows, columns=AB_CHAIN_COLS)
         if groupby:
             return df.groupby(groupby)
         return df
@@ -66,8 +73,8 @@ class QueryAntibody(QueryDb):
                 )
         ;"""
         rows = self.list_data(query)
-        return pd.DataFrame(rows)
-    
+        return pd.DataFrame(rows, columns=TARGET_CHAIN_COLS)
+
     def group_to_dict(self, df):
         res = {}
         g = df.groupby(['pdb_id', 'model_no'])

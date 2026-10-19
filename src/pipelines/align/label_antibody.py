@@ -10,6 +10,7 @@ function:
     - identify complex and insert data into table label_complex
 '''
 from src.ab_helper import *
+import sys
 import pandas as pd
 from abomics import QueryAntibody
 
@@ -116,6 +117,21 @@ if __name__ == "__main__":
     params.update({
         'chunk_size': 5,
     })
+
+    # skip when the integer is out of the scope of pdb_group in meta_pdb
+    group_no = params['group_no']
+    try:
+        group_no = int(group_no)
+        params.update({'group_no': group_no})
+    except (TypeError, ValueError):
+        sys.exit(f'Error: pdb_group must be an integer, got {group_no!r}')
+    rows = QueryComplex(params['verbose']).list_data(f"""
+        SELECT COUNT(*) AS n FROM meta_pdb
+        WHERE pdb_group = {group_no}
+    """)
+    if not rows or rows[0]['n'] == 0:
+        print(f'Skip: pdb_group {group_no} is out of scope of meta_pdb')
+        sys.exit(0)
 
     # label chain
     pool = [
