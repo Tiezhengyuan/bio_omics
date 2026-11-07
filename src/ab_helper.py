@@ -11,7 +11,8 @@ import socket
 import torch
 
 bioomics_path = '/home/yuan/bio/bio_omics/src'
-for _path in (bioomics_path,):
+contacts_path = '/home/yuan/bio/complex_contacts/src'
+for _path in (bioomics_path, contacts_path):
     if _path not in sys.path:
         sys.path.append(_path)
 

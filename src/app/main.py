@@ -54,6 +54,9 @@ pool = {
     'pdb_epi': 'epitope.pdb_epi',
     'uniprot_epi': 'epitope.uniprot_epi',
     
+    # collect contacts of antibody complexes
+    'collect_distance': 'collect.collect_distance',
+
     #other
     'move': 'clean.move',
     'test': 'test',
