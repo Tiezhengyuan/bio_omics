@@ -16,3 +16,4 @@ class ParseAbsd:
             items = _desc.split(";")
             rec = {k:v for k,v in zip(names, items)}
             dxrefs.append(rec)
+        return dxrefs

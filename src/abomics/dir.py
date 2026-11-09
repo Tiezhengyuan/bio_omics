@@ -48,7 +48,7 @@ class Dir:
             if path.endswith(file_extension):
                 cmd = ['gzip', path]
                 result = subprocess.run(cmd, capture_output=True, text=True)
-                info[path].append(result)
+                info[path] = result
         return info
 
 
@@ -87,7 +87,7 @@ class Dir:
 
     def filter_recursive_files(self, extension:str):
         for path in self.recursive_files():
-            if path.endswith(extension):
+            if str(path).endswith(extension):
                 yield path
 
     def recursive_dirs(self): 

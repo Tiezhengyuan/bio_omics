@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 from unittest import TestCase
 
+import pandas as pd
 from Bio import SeqIO
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
@@ -62,4 +63,31 @@ class TestAbsd(TestCase):
     def test_df_specie_not_found(self):
         self.obj.scan_files = lambda postfix: iter([])
         assert self.obj.df_specie('no_such_specie') is None
+
+    def test_df_specie(self):
+        label_file = self.data_dir / '2024-01-01' / 'Mus_musculus' / 'igh_V_labels.csv'
+        pd.DataFrame({
+            'seq': ['AAA', 'CCCCC', 'GG'],
+            'chain_type': ['H', 'K', 'L'],
+            'cdr': [123, 123, 12],
+        }).to_csv(label_file, index=False)
+        self.obj.scan_files = lambda postfix: iter([('Mus_musculus', label_file)])
+        res = self.obj.df_specie('Mus_musculus')
+        # chain types mapped and sorted: Heavy < Kappa < Lambda
+        assert list(res['chain_type']) == ['Heavy', 'Kappa', 'Lambda']
+        assert list(res['seq_len']) == [3, 5, 2]
+
+    def test_df_specie_other_specie(self):
+        self.obj.scan_files = lambda postfix: iter([('Mus_musculus', 'unused')])
+        assert self.obj.df_specie('Homo_sapiens') is None
+
+    def test_scan_fasta_sorted_by_date(self):
+        older = self.data_dir / '2023-01-01' / 'Homo_sapiens'
+        older.mkdir(parents=True)
+        (older / 'igh.fasta').write_text('>ABSD_OLD_1\nEVQL\n')
+        res = self.obj.scan_fasta()
+        # oldest release first
+        assert res[0][2] == older / 'igh.fasta'
+        assert res[0][0] == datetime(2023, 1, 1)
+        assert res[0][0] < res[1][0]
 
