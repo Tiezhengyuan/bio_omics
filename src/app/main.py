@@ -25,7 +25,7 @@ pool = {
     'imgt_genelist': 'IMGT.imgt_genelist',
     'imgt_gene': 'IMGT.imgt_gene',
     'imgt_geneseq': 'IMGT.imgt_geneseq',
-    'imgt_vquest_ref': 'IMGT.imgt_vquest_dbref',
+    'imgt_vquest_ref': 'IMGT.imgt_vquest_ref',
     'imgt_collect': 'IMGT.imgt_collect',
     
     # other database
@@ -57,8 +57,6 @@ pool = {
     # collect contacts of antibody complexes
     'collect_distance': 'collect.collect_distance',
 
-    #other
-    'move': 'clean.move',
     'test': 'test',
 }
 

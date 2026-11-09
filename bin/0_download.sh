@@ -16,7 +16,7 @@ unzip "${OUTDIR}/IMGT_V-QUEST_reference_directory.zip" -d "${OUTDIR}"
 DB="3Dstructure-DB"
 OUTDIR="${RAWDATA_DIR}/${SOURCE}/${DB}/"
 mkdir -p ${OUTDIR}
-files = (
+files=(
     "${IMGT}/${DB}/IMGT3DNumComp.tgz"
     "${IMGT}/${DB}/IMGT3DFlatFiles.tgz"
     "${IMGT}/${DB}/pMHContactFiles.tgz"

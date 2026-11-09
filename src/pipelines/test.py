@@ -23,8 +23,6 @@ def main():
         'overwrite': False,
         'verbose': True,
         'test': False,
-        'output_pdb_dir': os.getenv('output_pdb_dir'),
-        'predict_dir': os.getenv('predict_dir'),
         'table_name': 'meta',
     })
 

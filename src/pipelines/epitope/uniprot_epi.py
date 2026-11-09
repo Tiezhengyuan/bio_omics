@@ -1,6 +1,7 @@
 '''
 example: 
-    - abomics uniprot_epi
+    - parallel -j8 abomics uniprot_epi ::: {0..241}
+    - abomics uniprot_epi 0
 functions:
     - epitope mapping of uniprot-sprot proteins
 '''
