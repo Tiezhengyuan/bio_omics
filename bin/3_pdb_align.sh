@@ -1,4 +1,5 @@
 #! /usr/bin/bash
+# env-abomics ; bash bin/3_pdb_align.sh
 APP="uv --directory=/home/yuan/bio/antibody_omics run abomics"
 
 echo "PDB antibody V/D/J-region alignments and labeling (COMPLEX2)"
