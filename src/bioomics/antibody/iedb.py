@@ -7,7 +7,7 @@ import pandas as pd
 import numpy as np
 
 from common import Dir
-from ..connector.conn_http import ConnHTTP
+from common.connector.conn_http import ConnHTTP
 
 
 class IEDB:

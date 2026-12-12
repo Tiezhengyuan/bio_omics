@@ -4,7 +4,7 @@ FTP of UniProtKB/Swiss-Prot
 import os
 from pathlib import Path
 
-from ..connector.conn_ftp import ConnFTP
+from common.connector.conn_ftp import ConnFTP
 
 class DownloadUniprot(ConnFTP):
     url = "ftp.uniprot.org"

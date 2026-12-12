@@ -1,4 +1,3 @@
-from .connector import *
 from .constants import *
 from common import *
 from .database import *

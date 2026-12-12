@@ -6,7 +6,7 @@ import socket
 from tests.helper import *
 from unittest import skipIf
 # ConnRedis is not re-exported in src.bioomics/__init__: import from its module
-from src.bioomics.connector.conn_redis import ConnRedis
+from common.connector.conn_redis import ConnRedis
 
 # redis is an optional local service: skip redis-dependent tests when offline
 def _redis_available() -> bool:
