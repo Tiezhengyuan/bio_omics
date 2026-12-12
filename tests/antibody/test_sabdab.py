@@ -1,5 +1,5 @@
 '''
-pytest -s tests/test_sabdab.py
+pytest -s tests/antibody/test_sabdab.py
 '''
 import tempfile
 from collections import defaultdict

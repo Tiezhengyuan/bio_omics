@@ -1,5 +1,5 @@
 '''
-pytest -s tests/test_imgt_vquest.py
+pytest -s tests/antibody/test_imgt_vquest.py
 '''
 import tempfile
 from pathlib import Path

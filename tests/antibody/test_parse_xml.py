@@ -1,5 +1,5 @@
 '''
-pytest -s tests/test_parse_xml.py
+pytest -s tests/antibody/test_parse_xml.py
 '''
 from unittest import TestCase
 

@@ -83,16 +83,16 @@ uv run abomics imgt_genelist
 Batch scripts are in `bin/`:
 ```
 bash bin/0_download.sh     # IMGT/AACDB downloads
-bash bin/1a_ab_absd.sh     # ABSD pipelines
-bash bin/1b_ab_imgt.sh     # IMGT pipelines
-bash bin/1c_ab_other.sh    # SABDab/AbyBank/AACDB pipelines
-bash bin/2_ab_align.sh     # antibody numbering (igblast/align)
 bash bin/3_pdb_align.sh    # PDB antibody labeling
-bash bin/4_epitope.sh      # epitope mapping
+bash bin/5a_ab_absd.sh     # ABSD pipelines
+bash bin/5b_ab_imgt.sh     # IMGT pipelines
+bash bin/5c_ab_other.sh    # SABDab/AbyBank/AACDB pipelines
+bash bin/6_ab_align.sh     # antibody numbering (igblast/align)
+bash bin/7_epitope.sh      # epitope mapping
 ```
 
-test the antibody environment (env vars, paths, tools, database):
+test the environment (env vars, dependencies, cuda, database):
 ```
-uv run test-env-ab
+uv run test-env
 ```
 

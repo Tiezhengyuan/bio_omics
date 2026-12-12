@@ -1,5 +1,5 @@
 '''
-pytest -s tests/test_abybank.py
+pytest -s tests/antibody/test_abybank.py
 '''
 from unittest import TestCase
 from unittest.mock import patch

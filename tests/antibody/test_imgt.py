@@ -1,5 +1,5 @@
 '''
-pytest -s tests/test_imgt.py
+pytest -s tests/antibody/test_imgt.py
 '''
 from unittest import TestCase
 

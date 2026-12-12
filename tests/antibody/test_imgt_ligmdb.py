@@ -1,5 +1,5 @@
 '''
-pytest -s tests/test_imgt_ligmdb.py
+pytest -s tests/antibody/test_imgt_ligmdb.py
 '''
 import os
 from unittest import TestCase, skip

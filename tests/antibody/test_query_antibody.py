@@ -1,5 +1,5 @@
 '''
-pytest -s tests/test_query_antibody.py
+pytest -s tests/antibody/test_query_antibody.py
 
 The MySQL connection is bypassed: instances are created without __init__
 and list_data is stubbed with canned rows, so the chain-combination

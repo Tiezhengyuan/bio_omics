@@ -1,5 +1,6 @@
 '''
-Test class ConnectNCBI
+Test src/bioomics/ncbi/refseq.py (Refseq)
+example: pytest -s tests/ncbi/test_refseq.py
 '''
 from tests.helper import *
 from src.bioomics import Refseq

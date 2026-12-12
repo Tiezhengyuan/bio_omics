@@ -1,6 +1,7 @@
 '''
 Unit tests for src/common/process_data.py (ProcessData)
 All filesystem work happens in temporary directories.
+example: pytest -s tests/common/test_process_data.py
 '''
 import json
 import os
@@ -56,7 +57,7 @@ class TestProcessData(TestCase):
             self.tmp_dir / 'sub' / 'a.txt',
         ])
 
-    def test_scan_text(self):
+    def test_scan_text_dir(self):
         file_a = os.path.join(self.tmp_dir, 'a.fa')
         file_b = os.path.join(self.tmp_dir, 'b.fa')
         for path, text in [(file_a, 'AB'), (file_b, 'CD')]:
@@ -64,7 +65,8 @@ class TestProcessData(TestCase):
                 f.write(text)
         with open(os.path.join(self.tmp_dir, '.hidden'), 'w') as f:
             f.write('EF')
-        res = sorted(ProcessData.scan_text(self.tmp_dir))
+        # explicit directory argument; yields (basename, text)
+        res = sorted(self.pd.scan_text(self.tmp_dir))
         self.assertEqual(res, [
             (os.path.basename(file_a), 'AB'),
             (os.path.basename(file_b), 'CD'),
@@ -84,10 +86,20 @@ class TestProcessData(TestCase):
         missing = os.path.join(self.tmp_dir, 'missing.json')
         self.assertEqual(ProcessData.load_json(missing), {})
 
+    def test_load_json_invalid_returns_empty_dict(self):
+        invalid = os.path.join(self.tmp_dir, 'invalid.json')
+        with open(invalid, 'w') as f:
+            f.write('{not json')
+        self.assertEqual(ProcessData.load_json(invalid), {})
+
     def test_save_json_invalid_path_fails_gracefully(self):
         res = ProcessData.save_json(
             {'a': 1}, os.path.join(self.tmp_dir, 'no_dir', 'x.json'))
         self.assertIs(res, False)
+
+    def test_save_json_target_is_directory_fails(self):
+        # the target itself is an existing directory -> open() fails -> False
+        self.assertIs(ProcessData.save_json({'a': 1}, self.tmp_dir), False)
 
     def test_load_data(self):
         existing = self.tmp_dir / 'exists.json'

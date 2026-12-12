@@ -1,5 +1,6 @@
 '''
-Test class ConnectNCBI
+Test src/bioomics/ncbi/parse_id.py (ParseID)
+example: pytest -s tests/ncbi/test_parse_id.py
 '''
 from tests.helper import *
 from src.bioomics import ParseID

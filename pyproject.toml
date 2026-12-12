@@ -69,6 +69,5 @@ where = ["src"]
 bomics = "app.main:main"
 abomics = "app.main:main"
 test-env = "scripts.test_env:main"
-test-env-ab = "scripts.test_env_ab:main"
 test-pp = "pipelines.test:main"
 

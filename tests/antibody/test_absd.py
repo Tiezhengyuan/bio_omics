@@ -1,5 +1,5 @@
 '''
-pytest -s tests/test_absd.py
+pytest -s tests/antibody/test_absd.py
 '''
 import tempfile
 from datetime import datetime

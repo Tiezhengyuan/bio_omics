@@ -1,5 +1,5 @@
 '''
-pytest -s tests/test_epitope_mapping.py
+pytest -s tests/antigen/test_epitope_mapping.py
 '''
 import tempfile
 from pathlib import Path

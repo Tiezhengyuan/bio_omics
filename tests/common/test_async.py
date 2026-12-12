@@ -1,3 +1,8 @@
+'''
+example: pytest -s tests/common/test_async.py
+'''
+
+
 import asyncio
 import subprocess
 

@@ -1,5 +1,5 @@
 '''
-pytest -s tests/test_process_igblast.py
+pytest -s tests/antibody/test_process_igblast.py
 '''
 import subprocess
 import sys

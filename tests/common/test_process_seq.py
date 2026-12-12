@@ -1,8 +1,9 @@
 '''
 Unit tests for src/common/process_seq.py (ProcessSeq)
 
-The antibody ProcessSeq mirrors the protein one, except that insert_chr
-applies insertions in idx_chr insertion order (no sorting).
+The protein-specific ProcessSeq (src/bioomics/protein/process_seq.py) is
+covered separately in tests/protein/test_process_seq.py.
+example: pytest -s tests/common/test_process_seq.py
 '''
 import os
 
@@ -74,6 +75,8 @@ class TestMaskSeq(TestCase):
         ['AA[BB]CC[DD]EE', None, None, 'AA<CDR1>CC<CDR2>EE'],
         # custom labels are stringified
         ['AA[BB]CC[DD]EE', None, [1, 2], 'AA1CC2EE'],
+        # custom string labels pass through unchanged
+        ['AA[xy]BB[zw]CC', None, ['p', 'q'], 'AApBBqCC'],
         # custom regexp
         ['AA(BB)CC(DD)EE', r'\(.*?\)', None, 'AA<CDR1>CC<CDR2>EE'],
     )
@@ -96,6 +99,7 @@ class TestDigitCdrMask(TestCase):
         ['<CDR3>AAAA', '3AAAA'],
         # empty/falsy passthrough
         ['', ''],
+        [None, None],
         ['ACDEFG', 'ACDEFG'],
     )
     @unpack
@@ -114,6 +118,7 @@ class TestTrimCdr3(TestCase):
         ['AABBCC', 'AABBCC'],
         # empty/falsy passthrough
         ['', ''],
+        [None, None],
     )
     @unpack
     def test_trim_cdr3(self, seq, expect):

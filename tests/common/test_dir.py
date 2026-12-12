@@ -1,5 +1,6 @@
 '''
-Test src/bioomics/common/dir.py
+Test src/common/dir.py
+example: pytest -s tests/common/test_dir.py
 '''
 from ..helper import *
 import tempfile
@@ -67,6 +68,8 @@ class TestDir(TestCase):
         self.assertEqual(list(d.recursive_files()), [])
         # directories are kept
         self.assertTrue(os.path.isdir(os.path.join(self.tmp, 'b', 'c')))
+        # hidden files are skipped by recursive_files and survive the cleanup
+        self.assertTrue(os.path.isfile(os.path.join(self.tmp, '.dotfile')))
 
     # ----- compress_files -----
     def test_compress_files(self):
@@ -81,6 +84,20 @@ class TestDir(TestCase):
         self.assertFalse(os.path.isfile(txt))
         self.assertTrue(os.path.isfile(log))
 
+    def test_compress_files_multiple(self):
+        # compress_files scans the top level only: every .txt matches, csv stays
+        for name in ['m1.txt', 'm2.txt', 'm3.csv']:
+            open(os.path.join(self.tmp, name), 'w').write(name)
+        info = Dir(self.tmp).compress_files('.txt')
+        self.assertEqual(sorted(info), [
+            os.path.join(self.tmp, 'm1.txt'),
+            os.path.join(self.tmp, 'm2.txt'),
+        ])
+        for name in ['m1.txt', 'm2.txt']:
+            self.assertTrue(os.path.isfile(os.path.join(self.tmp, name + '.gz')))
+            self.assertFalse(os.path.isfile(os.path.join(self.tmp, name)))
+        self.assertTrue(os.path.isfile(os.path.join(self.tmp, 'm3.csv')))
+
     # ----- format_dir -----
     def test_format_dir_relative(self):
         cwd = os.getcwd()
@@ -89,6 +106,11 @@ class TestDir(TestCase):
         formatted = Dir('rel_sub').format_dir()
         self.assertEqual(formatted, os.path.join(self.tmp, 'rel_sub') + '/')
         self.assertTrue(os.path.isdir(os.path.join(self.tmp, 'rel_sub')))
+
+    def test_format_dir_absolute(self):
+        target = os.path.join(self.tmp, 'new_abs')
+        self.assertEqual(Dir(target).format_dir(), target + '/')
+        self.assertTrue(os.path.isdir(target))
 
     def test_format_dir_none(self):
         # regression: indir was dereferenced (.find) before the None check
@@ -109,3 +131,11 @@ class TestDir(TestCase):
 
     def test_cascade_dir_short_id(self):
         self.assertEqual(Dir.cascade_dir('/tmp/x', 'ab', 2), '/tmp/x/ab')
+
+    def test_cascade_dir_chunk_size_3(self):
+        # only complete chunks become segments; a short tail is dropped
+        self.assertEqual(
+            Dir.cascade_dir('/tmp/x', 'abcdefgh', 3),
+            '/tmp/x/abc/def')
+        # shorter than one chunk: parent returned unchanged
+        self.assertEqual(Dir.cascade_dir('/tmp/x', 'ab', 3), '/tmp/x')
