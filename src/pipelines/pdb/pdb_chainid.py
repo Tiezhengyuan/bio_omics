@@ -8,7 +8,7 @@ example:
 function:
     - parse chain by pdb-model-chain and assign with chain_id.
 '''
-from src.helper import *
+from src.common.helper import *
 from bioomics import Pdb
 
 @header

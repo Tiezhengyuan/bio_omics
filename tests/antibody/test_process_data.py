@@ -1,5 +1,5 @@
 '''
-Unit tests for src/bioomics/abomics/process_data.py (ProcessData)
+Unit tests for src/common/process_data.py (ProcessData)
 All filesystem work happens in temporary directories.
 '''
 import json
@@ -10,7 +10,7 @@ from pathlib import Path
 
 from ..helper import *
 
-from src.bioomics.abomics.process_data import ProcessData
+from src.common.process_data import ProcessData
 
 
 class TestProcessData(TestCase):

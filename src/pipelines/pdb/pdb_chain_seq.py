@@ -9,7 +9,7 @@ function:
     - export to <chain_id>.faa
 '''
 import pandas as pd
-from src.helper import *
+from src.common.helper import *
 from bioomics import Pdb, ProcessFasta
 
 @header

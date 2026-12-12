@@ -9,7 +9,7 @@ functions:
     - retrieve chains from pdb, and export them to fasta
 '''
 
-from src.helper import *
+from src.common.helper import *
 from bioomics import Pdb, ProcessFasta
 
 @header

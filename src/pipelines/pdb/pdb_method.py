@@ -9,7 +9,7 @@ function:
     synchronize PDB/UniProt/alignments with data in database COMPLEX.
 '''
 
-from src.helper import *
+from src.common.helper import *
 from bioomics import Pdb
 
 @header

@@ -1,6 +1,6 @@
 '''
 example:
-    - python app.py inn_blastp
+    - uv run bomics inn_blastp
 functions:
     - collect antibody chain sequences of INN
     - blastp against pdb antibody

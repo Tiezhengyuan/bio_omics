@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from src.bioomics.abomics.process_data import ProcessData
+from src.common.process_data import ProcessData
 
 
 class TestProcessData(TestCase):

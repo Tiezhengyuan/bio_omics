@@ -8,7 +8,7 @@ example:
 function:
     - retrieve compound in head of PDB
 '''
-from src.helper import *
+from src.common.helper import *
 from bioomics import Pdb
 
 def retrieve(params, meta):

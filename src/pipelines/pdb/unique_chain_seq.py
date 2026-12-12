@@ -7,7 +7,7 @@ function:
     - assign unique id to chain protein sequences
 '''
 
-from src.helper import *
+from src.common.helper import *
 
 def unique_seqs(params, meta):
     table_name = params['table_name']

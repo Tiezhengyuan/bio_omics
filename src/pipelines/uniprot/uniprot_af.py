@@ -4,12 +4,12 @@ requirements:
     - alphafold database should be downloaded
     - table uniprot
 example:
-    - python app.py uniprot_af
+    - uv run bomics uniprot_af
 function:
     - put path of predict pdb into uniprot_af
 '''
 
-from src.helper import *
+from src.common.helper import *
 from bioomics import Dir
 
 def search_data(params, meta):

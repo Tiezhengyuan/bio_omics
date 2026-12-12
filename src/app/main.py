@@ -1,9 +1,16 @@
 #! /usr/bin/python
+'''
+CLI command pool: maps a command name to the module executed via `python -m`.
+entry points (pyproject.toml): bomics / abomics -> app.main:main
+example:
+    - uv run bomics pdb
+    - parallel -j8 uv run bomics pdb_chainid ::: {0..241}
+'''
 import sys
 import subprocess
 
 pool = {
-    #pdb
+    # ------------------------------------------------------------------ pdb
     'download_pdb': 'pdb.download_pdb',
     'download_cif': 'pdb.download_cif',
     'pdb': 'pdb.pdb',
@@ -13,11 +20,10 @@ pool = {
     'pdb_keyword': 'pdb.pdb_keyword',
     'pdb_chainid': 'pdb.pdb_chainid',
     'pdb_protein': 'pdb.pdb_protein',
-    # pdb-analysis
+    # pdb analysis
     'meta_bfactor': 'pdb.meta_bfactor',
     'pdb_bfactor': 'pdb.pdb_bfactor',
-
-    # pdb-chain
+    # pdb chains
     'pdb_chain_seq': 'pdb.pdb_chain_seq',
     'unique_chain_seq': 'pdb.unique_chain_seq',
     'pdb_faa': 'pdb.pdb_faa',
@@ -25,7 +31,7 @@ pool = {
     'pdb_proseq': 'pdb.pdb_proseq',
     'chain_pdb': 'pdb.chain_pdb',
 
-    # uniprot
+    # -------------------------------------------------------------- uniprot
     'download_uniprot': 'uniprot.download_uniprot',
     'uniprot': 'uniprot.uniprot',
     'uniprot_keyword': 'uniprot.uniprot_keyword',
@@ -38,91 +44,81 @@ pool = {
     'meta_blastp5': 'uniprot.meta_blastp5',
     'align_uniprot': 'uniprot.align_uniprot',
 
-    # antibody: ABSD (merged from antibody_omics)
-    'download_absd': 'ABSD.download_absd',
-    'absd': 'ABSD.absd',
-    'absd_record': 'ABSD.absd_record',
-    'absd_source': 'ABSD.absd_source',
-    'absd_proseq': 'ABSD.absd_proseq',
+    # ------------------------------------------------- antibody: ABSD (merged from antibody_omics)
+    'download_absd': 'antibody.absd.download_absd',
+    'absd': 'antibody.absd.absd',
+    'absd_record': 'antibody.absd.absd_record',
+    'absd_source': 'antibody.absd.absd_source',
+    'absd_proseq': 'antibody.absd.absd_proseq',
 
-    # antibody: IMGT
-    'inn': 'IMGT.inn',
-    'inn_seq': 'IMGT.inn_seq',
-    'inn_region': 'IMGT.inn_region',
-    'inn_cdomain': 'IMGT.inn_cdomain',
-    'inn_vdomain': 'IMGT.inn_vdomain',
-    'inn_cdr': 'IMGT.inn_cdr',
-    'imgt_genelist': 'IMGT.imgt_genelist',
-    'imgt_gene': 'IMGT.imgt_gene',
-    'imgt_geneseq': 'IMGT.imgt_geneseq',
-    'imgt_vquest_ref': 'IMGT.imgt_vquest_ref',
-    'imgt_collect': 'IMGT.imgt_collect',
+    # ------------------------------------------------- antibody: IMGT
+    'inn': 'antibody.imgt.inn',
+    'inn_seq': 'antibody.imgt.inn_seq',
+    'inn_region': 'antibody.imgt.inn_region',
+    'inn_cdomain': 'antibody.imgt.inn_cdomain',
+    'inn_vdomain': 'antibody.imgt.inn_vdomain',
+    'inn_cdr': 'antibody.imgt.inn_cdr',
+    'imgt_genelist': 'antibody.imgt.imgt_genelist',
+    'imgt_gene': 'antibody.imgt.imgt_gene',
+    'imgt_geneseq': 'antibody.imgt.imgt_geneseq',
+    'imgt_vquest_ref': 'antibody.imgt.imgt_vquest_ref',
+    'imgt_collect': 'antibody.imgt.imgt_collect',
 
-    # antibody: other database
-    'aacdb': 'other.aacdb',
-    'sabdab': 'other.sabdab',
-    'sabdab_chain': 'other.sabdab_chain',
-    'abybank': 'other.abybank',
+    # ------------------------------------------------- antibody: other databases
+    'aacdb': 'antibody.db.aacdb',
+    'sabdab': 'antibody.db.sabdab',
+    'sabdab_chain': 'antibody.db.sabdab_chain',
+    'abybank': 'antibody.db.abybank',
 
-    # antibody numbering of PDB chains
-    'align_vdj': 'align.align_vdj',
-    'align_vfrag': 'align.align_vfrag',
-    'align_vregion': 'align.align_vregion',
-    'align_dregion': 'align.align_dregion',
-    'align_jregion': 'align.align_jregion',
-    'label_antibody': 'align.label_antibody',
-    # 'anarci': 'immune.anarci',
+    # ------------------------------------------------- antibody: numbering of PDB chains
+    'align_vdj': 'antibody.align.align_vdj',
+    'align_vfrag': 'antibody.align.align_vfrag',
+    'align_vregion': 'antibody.align.align_vregion',
+    'align_dregion': 'antibody.align.align_dregion',
+    'align_jregion': 'antibody.align.align_jregion',
+    'label_antibody': 'antibody.align.label_antibody',
+    # 'anarci': 'antibody.immune.anarci',
 
-    # antibody sequences (ABSD, IMGT-INN)
-    'ab_vdj': 'Ab.ab_vdj',
-    'ab_vfrag': 'Ab.ab_vfrag',
-    'ab_vregion': 'Ab.ab_vregion',
-    'ab_dregion': 'Ab.ab_dregion',
-    'ab_jregion': 'Ab.ab_jregion',
+    # ------------------------------------------------- antibody: sequences (ABSD, IMGT-INN)
+    'ab_vdj': 'antibody.ab.ab_vdj',
+    'ab_vfrag': 'antibody.ab.ab_vfrag',
+    'ab_vregion': 'antibody.ab.ab_vregion',
+    'ab_dregion': 'antibody.ab.ab_dregion',
+    'ab_jregion': 'antibody.ab.ab_jregion',
 
-    # antibody epitope
-    'pdb_epi': 'epitope.pdb_epi',
-    'uniprot_epi': 'epitope.uniprot_epi',
+    # ------------------------------------------------- antibody: contacts of antibody complexes
+    'collect_distance': 'antibody.contact.collect_distance',
 
-    # collect contacts of antibody complexes
-    'collect_distance': 'collect.collect_distance',
+    # ------------------------------------------------- antigen: epitope
+    'pdb_epi': 'antigen.pdb_epi',
+    'uniprot_epi': 'antigen.uniprot_epi',
 
-    # dynamics: equal_seq_rmsd moved to structure_profiling:
-    #   see ~/bio/structure_profiling/src/pipelines/dynamics/equal_seq_rmsd.py
-    #   run: sp equal_seq_rmsd (see ~/bio/structure_profiling/bin/5_qc.sh)
+    # features moved to sibling projects:
+    #   dynamics / predict / design -> ~/bio/structure_profiling, ~/bio/denovo_design
+    #   collect_ab_distance -> ~/bio/complex_contacts
 
-    # predict: af_params, af_msa, af_pred, af_summary, af_plddt, af_rmsd,
-    # af_tmalign moved to structure_profiling:
-    #   see ~/bio/structure_profiling/bin/6_predict.sh
-
-
-    # design: predict_summary, predict_plddt, predict_contacts, dist_cdr
-    # predict_dist / predict_sasa moved to denovo_design:
-    #   see ~/bio/denovo_design/pipelines/
-
-    # collect_ab_distance moved to complex_contacts:
-    #   see ~/bio/complex_contacts/src/pipelines/collect_ab_distance.py
-
-    #other
+    # ----------------------------------------------------------------- utils
+    'qc': 'clean.qc',
     'clean_empty': 'clean.clean_empty',
+    'clean_files': 'clean.clean_files',
     'clean_predict': 'clean.clean_predict',
     'move': 'clean.move',
     'test': 'test',
     'test_ab': 'test_ab',
 }
 
+
 def main():
     # build cmd
     name = sys.argv[1] if len(sys.argv) > 1 else None
 
-
-    cmd = ['python', '-m',]
+    cmd = ['python', '-m']
     path_prefix = 'src.pipelines.'
     if name in pool:
         cmd.append(path_prefix + pool[name])
     else:
-        print("\nError: The argument <module_name> is not defined.\n")
-        print("Usage: python app.py <module_name> [pdb_group]\n")
+        print("\nError: The argument <command> is not defined.\n")
+        print("Usage: uv run bomics <command> [args]\n")
         sys.exit(1)
 
     # pass arguments
@@ -132,6 +128,7 @@ def main():
 
     # run
     subprocess.run(cmd)
+
 
 if __name__ == "__main__":
     main()

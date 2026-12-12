@@ -1,12 +1,12 @@
 '''
 example:
-    - parallel -j12 python app.py move ::: {0..237}
-    - python app.py move 0
+    - parallel -j12 uv run bomics move ::: {0..237}
+    - uv run bomics move 0
 '''
 
 
 
-from src.helper import *
+from src.common.helper import *
 
 def retrieve(params, meta):
     pdb_group = params['pdb_group']

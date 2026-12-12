@@ -12,3 +12,14 @@ The pipelines in src/pipelines/ dat omics data retrieval, integration, and analy
    draw figures and export them to png
    export statistical data in csv that are ready for further analysis
    draw flowchart of workflow in a separate notebook. 
+
+
+   ## organize source code
+  Source code and scripts are organized in bioomics/. 
+   - Follow this architure, reorganize scripts path, file_name, coding etc.
+  - Reorganize the key-values defined by variable pool in app/main.py
+  - Reogranize those SQL statements in pipelines/create/
+  - Reogranize pipelines in pipelines/
+  - recorganize bash command and scripts in bin/
+
+

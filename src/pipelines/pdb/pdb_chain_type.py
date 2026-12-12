@@ -9,7 +9,7 @@ function:
     - identify chain type according pdb file
 '''
 
-from src.helper import *
+from src.common.helper import *
 from bioomics import Pdb
 
 @header

@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from src.bioomics.abomics.process_igblast import ProcessIgblast
+from src.bioomics.antibody.process_igblast import ProcessIgblast
 
 
 class TestProcessIgblast(TestCase):
@@ -24,7 +24,7 @@ class TestProcessIgblast(TestCase):
     def test_bin_dir_registered(self):
         assert str(self.bin_dir) in sys.path
 
-    @patch('src.bioomics.abomics.process_igblast.subprocess.run')
+    @patch('src.bioomics.antibody.process_igblast.subprocess.run')
     def test_build_pro_db_default_outdir(self, mock_run):
         outprefix = str(self.fa.parent / 'queries')
         assert self.obj.build_pro_db(self.fa) == outprefix
@@ -33,18 +33,18 @@ class TestProcessIgblast(TestCase):
             '-in', str(self.fa), '-out', outprefix,
         ]
 
-    @patch('src.bioomics.abomics.process_igblast.subprocess.run')
+    @patch('src.bioomics.antibody.process_igblast.subprocess.run')
     def test_build_pro_db_custom_outdir(self, mock_run):
         outdir = self.root / 'db'
         assert self.obj.build_pro_db(self.fa, outdir) == str(outdir / 'queries')
         assert outdir.is_dir()
 
-    @patch('src.bioomics.abomics.process_igblast.subprocess.run')
+    @patch('src.bioomics.antibody.process_igblast.subprocess.run')
     def test_build_pro_db_fail(self, mock_run):
         mock_run.side_effect = subprocess.CalledProcessError(1, 'makeblastdb')
         assert self.obj.build_pro_db(self.fa) is None
 
-    @patch('src.bioomics.abomics.process_igblast.subprocess.run')
+    @patch('src.bioomics.antibody.process_igblast.subprocess.run')
     def test_igblastp_default_outfmt(self, mock_run):
         outfile = self.root / 'out.xml'
         assert self.obj.igblastp(self.fa, '/db/v', outfile) == 'succeed'
@@ -53,12 +53,12 @@ class TestProcessIgblast(TestCase):
             '-outfmt', '5', '-out', str(outfile), '-germline_db_V', '/db/v',
         ]
 
-    @patch('src.bioomics.abomics.process_igblast.subprocess.run')
+    @patch('src.bioomics.antibody.process_igblast.subprocess.run')
     def test_igblastp_outfmt_19(self, mock_run):
         self.obj.igblastp(self.fa, '/db/v', self.root / 'o.tsv', outfmt=19)
         assert '19' in mock_run.call_args[0][0]
 
-    @patch('src.bioomics.abomics.process_igblast.subprocess.run')
+    @patch('src.bioomics.antibody.process_igblast.subprocess.run')
     def test_igblastp_fail(self, mock_run):
         mock_run.side_effect = subprocess.CalledProcessError(1, 'igblastp')
         assert self.obj.igblastp(self.fa, '/db/v', self.root / 'o.xml') == 'fail'

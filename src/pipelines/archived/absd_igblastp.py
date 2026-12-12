@@ -6,7 +6,7 @@ functions:
     - igblastp against v-region
 '''
 
-from helper import *
+from src.common.helper import *
 from bioomics import ProcessIgblast
 
 def get_data(idx, args, meta):

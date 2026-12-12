@@ -1,5 +1,5 @@
 '''
-Unit tests for src/bioomics/antibody/process_seq.py (ProcessSeq)
+Unit tests for src/common/process_seq.py (ProcessSeq)
 
 The antibody ProcessSeq mirrors the protein one, except that insert_chr
 applies insertions in idx_chr insertion order (no sorting).
@@ -8,7 +8,7 @@ import os
 
 from ..helper import *
 
-from src.bioomics.abomics.process_seq import ProcessSeq
+from src.common.process_seq import ProcessSeq
 
 
 @ddt

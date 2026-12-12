@@ -2,14 +2,14 @@
 requirements:
     - table pro_seq
 example: 
-    - python app.py absd_seq
+    - uv run bomics absd_seq
 functions:
     - parse seq_id in table pro_seq and absd_id in table absd_record
 '''
 import pandas as pd
 
 from ..ab_helper import *
-from src.bioomics.abomics import Absd
+from src.bioomics.antibody import Absd
 
 def update_status(group_no):
     query = f"""

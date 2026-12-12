@@ -6,7 +6,7 @@ from unittest import TestCase
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 
-from src.bioomics.abomics.parse_absd import ParseAbsd
+from src.bioomics.antibody.parse_absd import ParseAbsd
 
 
 def instance(id_str, desc):

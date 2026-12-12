@@ -2,13 +2,13 @@
 requirements:
     - enough free space ~500GB
 example:
-    - python app.py download_cif
+    - uv run bomics download_cif
 functions:
  - download the latest data in pdb and mmcif format
  - wrap the commands for running pipelines in multi-rocessing
 '''
 
-from src.helper import *
+from src.common.helper import *
 from bioomics import ProcessJson, PullPdb
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 requirements:
     - table pro_seq
 example: 
-    - python app.py ab_faa
+    - uv run bomics ab_faa
 functions:
     - export antibody to fasta
 '''

@@ -10,7 +10,7 @@ function:
     - build table pdb and insert data into table absd_align_vregion
 '''
 
-from helper import *
+from src.common.helper import *
 
 def retrieve_data(idx, args, meta):
     end = (idx + 1 ) * 10_000

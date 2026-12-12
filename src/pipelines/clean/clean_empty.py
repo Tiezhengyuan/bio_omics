@@ -3,7 +3,7 @@ functions:
     - delete empty sub-directories
 """
 
-from src.helper import *
+from src.common.helper import *
 
 
 def output_pdb(params, meta):

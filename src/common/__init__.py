@@ -4,6 +4,8 @@ from .parse_text import *
 from .process_file import *
 from .process_pickle import *
 from .process_json import *
+from .process_data import *
+from .process_seq import *
 from .bio_dict import *
 from .bio_handler import *
 from .concurrency import *

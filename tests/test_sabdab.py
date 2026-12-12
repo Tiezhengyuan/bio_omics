@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from src.bioomics.abomics import Sabdab
+from src.bioomics.antibody import Sabdab
 
 
 class TestSabdab(TestCase):
@@ -23,14 +23,14 @@ class TestSabdab(TestCase):
         assert Path(self.obj.outdir).is_dir()
         assert Path(self.obj.summary_dir).is_dir()
 
-    @patch('src.bioomics.abomics.sabdab.requests.get')
+    @patch('src.bioomics.antibody.sabdab.requests.get')
     def test_retrieve_pdb_ids(self, mock_get):
         mock_get.return_value.text = '1HZH\n1AQD\n'
         res = self.obj.retrieve_sabdab_pdb_ids()
         assert '1HZH' in res and '1AQD' in res
         assert mock_get.call_args[0][0] == f'{Sabdab.url}/sabdab_pdbs_list.txt'
 
-    @patch('src.bioomics.abomics.sabdab.requests.get', side_effect=OSError('down'))
+    @patch('src.bioomics.antibody.sabdab.requests.get', side_effect=OSError('down'))
     def test_retrieve_pdb_ids_fail(self, _mock_get):
         assert self.obj.retrieve_sabdab_pdb_ids() == []
 
@@ -38,7 +38,7 @@ class TestSabdab(TestCase):
         meta = defaultdict(int)
         assert list(self.obj.download_summary([], meta)) == []
 
-    @patch('src.bioomics.abomics.sabdab.subprocess.run')
+    @patch('src.bioomics.antibody.sabdab.subprocess.run')
     def test_download_summary_download(self, mock_run):
         # wget is mocked, so the tsv never lands on disk
         assert list(self.obj.download_summary(['1HZH'])) == [('1HZH', None)]
@@ -59,7 +59,7 @@ class TestSabdab(TestCase):
         ]
         assert meta['skip'] == 1
 
-    @patch('src.bioomics.abomics.sabdab.subprocess.run', side_effect=OSError('wget missing'))
+    @patch('src.bioomics.antibody.sabdab.subprocess.run', side_effect=OSError('wget missing'))
     def test_download_summary_fail(self, _mock_run):
         meta = defaultdict(int)
         assert list(self.obj.download_summary(['1HZH'], meta)) == [('1HZH', None)]

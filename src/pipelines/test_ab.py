@@ -3,8 +3,8 @@
 requirements:
     - meta_combo2
 example:
-    - parallel -j8 python app.py test ::: {0..117}
-    - python app.py test
+    - parallel -j8 uv run bomics test ::: {0..117}
+    - uv run bomics test
     - uv run test-pp 1
     - parallel -j4 uv run test-pp ::: {1..10}
 function:
@@ -12,7 +12,7 @@ function:
 '''
 
 import time
-from ab_helper import *
+from src.common.ab_helper import *
 
 from bioomics import ProcessIgblast, ProcessBlast, ProcessFasta
 

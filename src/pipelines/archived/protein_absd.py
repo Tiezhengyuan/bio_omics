@@ -8,7 +8,7 @@ function:
     - put ABSD sequences into table pro_seq and pro_source
 '''
 
-from helper import *
+from src.common.helper import *
 
 def pull_seq(min_len, max_len, args, meta):
     table_name = args['table_name']

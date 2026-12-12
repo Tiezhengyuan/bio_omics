@@ -3,12 +3,12 @@
 requirements:
     - PDB raw data should be downloaded to the local
 example:
-    - python app.py pdb
+    - uv run bomics pdb
 function:
     - build table pdb and insert data
 '''
 
-from src.helper import *
+from src.common.helper import *
 from bioomics import PullPdb, Pdb
 
 def scan(db_pdb_ids, params, meta):

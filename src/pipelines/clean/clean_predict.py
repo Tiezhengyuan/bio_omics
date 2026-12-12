@@ -1,10 +1,10 @@
 '''
 
 example:
-    - python app.py clean_predict 0
-    - parallel -j8 python app.py clean_predict ::: {0..117}
+    - uv run bomics clean_predict 0
+    - parallel -j8 uv run bomics clean_predict ::: {0..117}
 '''
-from src.helper import *
+from src.common.helper import *
 import shutil
 
 

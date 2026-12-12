@@ -3,7 +3,7 @@ pytest -s tests/test_parse_xml.py
 '''
 from unittest import TestCase
 
-from src.bioomics.abomics.parse_xml import ParseXml
+from src.bioomics.antibody.parse_xml import ParseXml
 
 
 class TestParseXml(TestCase):

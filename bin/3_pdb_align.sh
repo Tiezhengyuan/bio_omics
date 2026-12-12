@@ -1,6 +1,6 @@
 #! /usr/bin/bash
-# env-abomics ; bash bin/3_pdb_align.sh
-APP="uv --directory=/home/yuan/bio/bio_omics run abomics"
+# env-bomics ; bash bin/3_pdb_align.sh
+APP="uv --directory=/home/yuan/bio/bio_omics run bomics"
 
 echo "PDB antibody V/D/J-region alignments and labeling (COMPLEX2)"
 # range covers meta_pdb.pdb_group max (0..258); each step skips already-processed entries

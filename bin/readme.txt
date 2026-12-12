@@ -1,41 +1,34 @@
+bio-omics pipeline scripts
+CLI: uv run bomics <command>  (entry points in pyproject.toml; `abomics` kept as alias)
 
-
-##############create and update
-# 0. synchronize PDB
+############### data flow
+# 0. download raw data (IMGT, AACDB, SAbDab, AbYbank, PDB, UniProt)
 bash bin/0_download.sh
 
-# 1. retrieve data
+# 1-3. pdb: retrieve, split chains, annotate by antibody alignment
 bash bin/1_pdb.sh
+bash bin/2_pdb_chain.sh
+bash bin/3_pdb_align.sh
 
-# 2. chain sequences
-bash bin/2_chain.sh
+# 4. uniprot: retrieve, annotate, blastp against pdb chains
+bash bin/4_uniprot.sh
 
-# 3. annotate chain: alignment
-bash bin/3_align.sh
+# 5a-5c. antibody: load ABSD, IMGT/INN + GENE-DB, other databases
+bash bin/5a_ab_absd.sh
+bash bin/5b_ab_imgt.sh
+bash bin/5c_ab_other.sh
 
-# 4. split chains and relax
-bash bin/4_simulate.sh
+# 6. antibody sequence alignments (blastp + igblastp)
+bash bin/6_ab_align.sh
 
-# 5. predict structures
-bash bin/5_predict.sh
+# 7. epitope virtual mapping onto pdb chains / uniprot
+bash bin/7_epitope.sh
 
+############### utilities
+bash bin/clean.sh         # remove empty dirs
+bash bin/backup.sh mysql  # mysqldump COMPLEX2
+bash bin/archived.sh      # archived legacy pipelines
+bash bin/archived_ab.sh   # archived antibody pipelines
 
-###############create only
-#IMGT
-bash bin/IMGT.sh
-
-
-# backup
-
-~/.my.conf
-
-[mysqldump]
-user=your_username
-password=your_password
-host=localhost
-
-chmod 600 ~/.my.conf
-
-#comand
-mysqldump COMPLEX2 > /media/yuan/bk3/mysql/complex2_$(date +%Y%m%d).sql
-
+############### setup
+see install_mysql.md, migrate_mysql.txt, install_env_simulate.txt, requirements.txt

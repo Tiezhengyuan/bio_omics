@@ -6,7 +6,7 @@ from unittest import TestCase
 from ddt import ddt, data, unpack
 from pprint import pprint
 
-from src.bioomics.IMGT import ImgtGenedb
+from src.bioomics.antibody import ImgtGenedb
 
 @ddt
 class TestImgtGenedb(TestCase):

@@ -91,3 +91,28 @@ CREATE TABLE uniprot_proseq (
 --     CONSTRAINT fk_plddt_uniprot FOREIGN KEY (uniprot_acc)
 --     REFERENCES uniprot(uniprot_acc)
 -- );
+
+/*
+blastp of pdb chains against uniprot references
+pdb_faa -> meta_blastp5 -> align_uniprot
+(moved here from align.sql)
+*/
+DROP TABLE IF EXISTS meta_blastp5;
+CREATE TABLE meta_blastp5(
+    pdb_id          VARCHAR(10),
+    model_no        INT,
+    relative_aln    VARCHAR(60),
+    CONSTRAINT fk_blastp_pdb FOREIGN KEY (pdb_id)
+        REFERENCES pdb(pdb_id) ON DELETE CASCADE
+);
+
+DROP TABLE IF EXISTS align_uniprot;
+CREATE TABLE align_uniprot(
+    pdb_id          VARCHAR(10),
+    chain_id        VARCHAR(20),
+    uniprot_acc     VARCHAR(20),
+    evalue          DOUBLE,
+    bit_score       INT,
+    identity        FLOAT,
+    UNIQUE (chain_id)
+);

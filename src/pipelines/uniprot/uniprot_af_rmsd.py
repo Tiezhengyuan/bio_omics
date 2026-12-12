@@ -4,13 +4,13 @@ requirements:
     - blastp of pdb chain and table align_uniprot
     - alphafold prediction in PDB
 example: 
-    - parallel -j8 python app.py uniprot_af_rmsd ::: {0..240}
-    - python app.py uniprot_af_rmsd 0
+    - parallel -j8 uv run bomics uniprot_af_rmsd ::: {0..240}
+    - uv run bomics uniprot_af_rmsd 0
 functions:
     - similarity between model and sample structure
 '''
 
-from src.helper import *
+from src.common.helper import *
 from bioomics import EvalPred
 
 @header

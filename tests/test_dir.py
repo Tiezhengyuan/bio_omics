@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 from unittest import TestCase
 
-from src.bioomics.abomics import Dir
+from src.common.dir import Dir
 
 
 class TestDir(TestCase):
@@ -45,7 +45,7 @@ class TestDir(TestCase):
         ])
 
     def test_recursive_files_hides_dotfiles(self):
-        names = [p.name for p in self.obj.recursive_files()]
+        names = [os.path.basename(p) for p in self.obj.recursive_files()]
         assert '.hidden' not in names
 
     def test_filter_recursive_files(self):

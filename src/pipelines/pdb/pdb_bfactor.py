@@ -9,7 +9,7 @@ functions:
     - put average bfactor to table pdb_bfactor
 '''
 
-from src.helper import *
+from src.common.helper import *
 from bioomics import ProcessPickle
 
 @header
