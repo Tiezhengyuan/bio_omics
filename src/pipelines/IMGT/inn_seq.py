@@ -5,7 +5,7 @@ functions:
     - put data to table inn_seq
 '''
 from src.ab_helper import *
-from abomics import PullData
+from bioomics.abomics import PullData
 
 def build(inn_data, meta):
     # retrieve

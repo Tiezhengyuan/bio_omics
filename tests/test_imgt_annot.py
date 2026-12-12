@@ -5,7 +5,7 @@ import os
 from unittest import TestCase
 from ddt import ddt, data, unpack
 
-from src.abomics import ParseImgtAnnot
+from src.bioomics.abomics import ParseImgtAnnot
 
 @ddt
 class TestParseImgtAnnot(TestCase):

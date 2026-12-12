@@ -5,7 +5,7 @@ functions:
     - prepare references for Igblast
 '''
 from src.ab_helper import *
-from abomics import ImgtVquest, ProcessIgblast
+from bioomics.abomics import ImgtVquest, ProcessIgblast
 
 
 def build(params):

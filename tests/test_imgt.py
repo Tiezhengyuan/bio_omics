@@ -3,7 +3,7 @@ pytest -s tests/test_imgt.py
 '''
 from unittest import TestCase
 
-from src.abomics import Imgt
+from src.bioomics.abomics import Imgt
 
 
 def instance():

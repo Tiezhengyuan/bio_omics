@@ -7,7 +7,7 @@ functions:
 '''
 
 from src.ab_helper import *
-from abomics import ImgtGenedb
+from bioomics.abomics import ImgtGenedb
 
 
 

@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 from unittest import TestCase
 
-from src.abomics.process_seq import ProcessSeq
+from src.bioomics.abomics.process_seq import ProcessSeq
 
 
 class TestProcessSeq(TestCase):

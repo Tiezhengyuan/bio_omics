@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from src.abomics import EpitopeMapping
+from src.bioomics.abomics import EpitopeMapping
 
 
 class TestEpitopeMapping(TestCase):
@@ -23,7 +23,7 @@ class TestEpitopeMapping(TestCase):
     def _predict(self, predictor):
         self.params['predictor'] = predictor
         obj = EpitopeMapping(self.params)
-        with patch('src.abomics.epitope_mapping.subprocess.run') as mock_run:
+        with patch('src.bioomics.abomics.epitope_mapping.subprocess.run') as mock_run:
             mock_run.return_value.returncode = 0
             res = obj.predict(self.json_file)
         call = mock_run.call_args
@@ -58,6 +58,6 @@ class TestEpitopeMapping(TestCase):
     def test_predict_failure(self):
         self.params['predictor'] = 'ANN'
         obj = EpitopeMapping(self.params)
-        with patch('src.abomics.epitope_mapping.subprocess.run',
+        with patch('src.bioomics.abomics.epitope_mapping.subprocess.run',
                 side_effect=OSError('boom')):
             assert obj.predict(self.json_file) == 1

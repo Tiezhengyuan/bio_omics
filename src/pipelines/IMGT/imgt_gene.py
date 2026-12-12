@@ -8,7 +8,7 @@ functions:
 '''
 
 from src.ab_helper import *
-from abomics import ImgtGenedb
+from bioomics.abomics import ImgtGenedb
 
 def build_records(params, meta):
     ig = ImgtGenedb(params['imgt_dir'], params['verbose'])

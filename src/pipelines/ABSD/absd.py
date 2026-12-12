@@ -6,7 +6,7 @@ functions:
 '''
 import re
 from src.ab_helper import *
-from abomics import Absd
+from bioomics.abomics import Absd
 
 def scan(params):
     files = QueryComplex(params['verbose']).unique_values(params['table_name'], 'relative_fasta')

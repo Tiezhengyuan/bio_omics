@@ -8,7 +8,7 @@ logic can be tested offline.
 import re
 from unittest import TestCase
 
-from src.abomics import QueryAntibody
+from src.bioomics.abomics import QueryAntibody
 
 
 def ab_row(group, pdb_id, chain_id, chain_no, chain_type):

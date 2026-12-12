@@ -12,7 +12,7 @@ function:
 from src.ab_helper import *
 import sys
 import pandas as pd
-from abomics import QueryAntibody
+from bioomics.abomics import QueryAntibody
 
 def ab_chain(params, meta):
     pdb_group = params['group_no']

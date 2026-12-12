@@ -7,7 +7,7 @@ functions:
 '''
 
 from src.ab_helper import *
-from abomics import Abybank
+from bioomics.abomics import Abybank
 
 
 if __name__ == "__main__":

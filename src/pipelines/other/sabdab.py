@@ -8,7 +8,7 @@ functions:
 '''
 
 from src.ab_helper import *
-from abomics import Sabdab
+from bioomics.abomics import Sabdab
 
 
 if __name__ == '__main__':

@@ -7,7 +7,7 @@ functions:
 '''
 import json
 from src.ab_helper import *
-from abomics import EpitopeMapping
+from bioomics.abomics import EpitopeMapping
 
 @header
 def validate_dir_row(params, meta):

@@ -8,7 +8,7 @@ functions:
 '''
 
 from src.ab_helper import *
-from abomics import ImgtGenedb
+from bioomics.abomics import ImgtGenedb
 
 def build(data:dict, meta):
     names = ['Species', 'IMGT/GENE-DB', 'IMGT gene functionality', \

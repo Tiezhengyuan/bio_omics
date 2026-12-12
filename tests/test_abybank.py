@@ -4,7 +4,7 @@ pytest -s tests/test_abybank.py
 from unittest import TestCase
 from unittest.mock import patch
 
-from src.abomics import Abybank
+from src.bioomics.abomics import Abybank
 
 
 HTML = '''
@@ -26,7 +26,7 @@ class TestAbybank(TestCase):
         res = Abybank().parse_pdb_id(FakeResponse())
         assert res == ['1HZH', '12E8']
 
-    @patch('src.abomics.abybank.requests.get', return_value=FakeResponse())
+    @patch('src.bioomics.abomics.abybank.requests.get', return_value=FakeResponse())
     def test_pull_pdb_records(self, mock_get):
         res = Abybank(verbose=True).pull_pdb_records()
         # 3 chain setups x 3 numberings x 2 pdb ids, deduplicated via set()

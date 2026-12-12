@@ -9,7 +9,7 @@ functions:
 import pandas as pd
 
 from ..ab_helper import *
-from src.abomics import Absd
+from src.bioomics.abomics import Absd
 
 def update_status(group_no):
     query = f"""

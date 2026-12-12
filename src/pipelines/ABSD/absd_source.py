@@ -6,7 +6,7 @@ functions:
     - retrieve database source
 '''
 from src.ab_helper import *
-from abomics import Absd
+from bioomics.abomics import Absd
 
 def update_status(group_no):
     query = f"""

@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 from unittest import TestCase
 
-from src.abomics import Dir
+from src.bioomics.abomics import Dir
 
 
 class TestDir(TestCase):

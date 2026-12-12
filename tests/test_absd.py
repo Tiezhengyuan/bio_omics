@@ -11,7 +11,7 @@ from Bio import SeqIO
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 
-from src.abomics import Absd
+from src.bioomics.abomics import Absd
 
 
 class TestAbsd(TestCase):
