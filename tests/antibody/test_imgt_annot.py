@@ -2,22 +2,27 @@
 pytest -s tests/antibody/test_imgt_annot.py
 '''
 import os
+from pathlib import Path
 from unittest import TestCase
 from ddt import ddt, data, unpack
 
 from src.bioomics.antibody import ParseImgtAnnot
 
+from tests.helper import RAWDATA_DIR
+
 @ddt
 class TestParseImgtAnnot(TestCase):
 
     def setUp(self):
-        self.data_dir = '/home/yuan/rawdata/IMGT/3Dstructure-DB/IMGT3DFlatFiles/'
+        # raw IMGT dumps live under the .env rawdata_dir (repo checkout data host)
+        self.data_dir = os.path.join(
+            RAWDATA_DIR, 'IMGT', '3Dstructure-DB', 'IMGT3DFlatFiles')
         if not os.path.isfile(os.path.join(self.data_dir, 'IMGT-MAB-9447.inn.gz')):
             self.skipTest(f'IMGT 3Dstructure-DB data not available: {self.data_dir}')
         self.obj = {}
         for inn in ('9447', '8127', '10636', '10562', '12254', '10014', '11896'):
             file_name = f'IMGT-MAB-{inn}.inn.gz'
-            infile = os.path.join(self.data_dir, file_name)
+            infile = Path(self.data_dir, file_name)
             self.obj[inn] = ParseImgtAnnot(infile)
 
     @data(

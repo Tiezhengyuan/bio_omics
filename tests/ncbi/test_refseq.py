@@ -8,7 +8,8 @@ from src.bioomics import Refseq
 @ddt
 class TestRefseq(TestCase):
 
-    @skip
+    # fixture: tests/data/NCBI/refseq/mRNA_Prot/human.10.protein.gpff.gz
+    # (NCBI RefSeq human subset, 3.8 MB - fetched once, not downloaded at runtime)
     def test_parse_epitope(self):
         infile = '/home/yuan/bio/bio_omics/tests/data/NCBI/refseq/mRNA_Prot/human.10.protein.gpff.gz'
         Refseq(DIR_DATA).parse_epitope(infile)

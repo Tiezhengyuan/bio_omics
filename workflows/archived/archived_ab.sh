@@ -1,7 +1,7 @@
 #! /usr/bin/bash
 
 # NOTE: IMGT data should be available
-#  bash src/bin/data_imgt.sh
+#  bash workflows/50_imgt.sh
 
 PIPELINE_DIR=/home/yuan/bio/bio_omics/pipeline
 

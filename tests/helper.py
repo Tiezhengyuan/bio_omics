@@ -22,8 +22,13 @@ src_dir = os.path.join(omics_dir, 'src')
 
 
 from dotenv import load_dotenv
-env_file = os.path.join(src_dir, '.env')
+# legacy layout kept the env file in src/; it now lives at the repo root
+env_file = os.path.join(omics_dir, '.env')
+if not os.path.isfile(env_file):
+    env_file = os.path.join(src_dir, '.env')
 load_dotenv(env_file)
+# default matching the deployed .env so local raw-data tests resolve
+RAWDATA_DIR = os.environ.get('rawdata_dir', '/home/yuan/omics/rawdata')
 
 
 

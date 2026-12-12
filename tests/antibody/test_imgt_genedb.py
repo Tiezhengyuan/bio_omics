@@ -2,17 +2,21 @@
 pytest -s tests/antibody/test_imgt_genedb.py
 '''
 import os
+from pathlib import Path
 from unittest import TestCase
 from ddt import ddt, data, unpack
 from pprint import pprint
 
 from src.bioomics.antibody import ImgtGenedb
 
+from tests.helper import RAWDATA_DIR
+
 @ddt
 class TestImgtGenedb(TestCase):
 
     def setUp(self):
-        data_dir = '/home/yuan/data/IMGT'
+        # ImgtGenedb expects the IMGT parent dir containing GENE-DB (as Path)
+        data_dir = Path(RAWDATA_DIR, 'IMGT')
         if not os.path.isdir(data_dir):
             self.skipTest(f'IMGT GENE-DB data not available: {data_dir}')
         self.obj = ImgtGenedb(data_dir)

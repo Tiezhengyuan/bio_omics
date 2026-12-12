@@ -81,11 +81,13 @@ class TestEvalPred(TestCase):
 
     @skipUnless((MMALIGN_DIR / 'MMalign').exists(), 'MMalign not available')
     def test_tmalign_live(self):
+        # MM-align++ (-outfmt 2) reports TM1/TM2 (per-structure normalized
+        # TM-scores), matching the schema used by the pdb eval_pred tests
         res = EvalPred(MMALIGN_DIR).TMalign(PDB_1RZI, PDB_6BSX)
         self.assertNotEqual(res, {})
-        self.assertIn('TM-score', res)
+        self.assertIn('TM1', res)
         self.assertIn('RMSD', res)
-        self.assertGreater(float(res['TM-score']), 0)
+        self.assertGreater(float(res['TM1']), 0)
 
     def test_rmsd_self(self):
         res = EvalPred().rmsd(PDB_6BSX, PDB_6BSX)

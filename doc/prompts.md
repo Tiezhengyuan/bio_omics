@@ -23,3 +23,8 @@ The pipelines in src/pipelines/ dat omics data retrieval, integration, and analy
   - recorganize bash command and scripts in bin/
 
 
+## organize bash scripts and commands
+ - Organize scripts following the structures in src/pipelines 
+ - organize thosee commands order in each script
+ - Usually one database one bash script.
+ - Show scripts dependencies by numbering or something approach.

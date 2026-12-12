@@ -1,5 +1,5 @@
 #!/usr/bin/python
-# python tests/test_env.py        or:  uv run test-env
+# python tool/test_env.py         or:  uv run test-env
 '''
 Environment sanity check for the bio-omics runtime, one section per topic:
     1. environmental variables loaded from .env (+ external tool executables)
@@ -10,10 +10,10 @@ each section reports its own results, a failure does not abort the rest;
 the exit code is 1 when any FAIL is recorded, SKIP never fails the check.
 run:
     uv run test-env          (entry point in pyproject.toml)
-    python tests/test_env.py
+    python tool/test_env.py
 
 standalone script, not part of the pytest suite: the checks are named
-check_* on purpose so pytest does not collect them from tests/.
+check_* on purpose so pytest does not collect them from tool/.
 merged from the former scripts/test_env.py and scripts/test_env_ab.py
 '''
 import importlib
@@ -25,9 +25,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-# this script lives in tests/, whose sibling packages (pdb, ncbi, rna, ...)
-# would shadow stdlib modules (e.g. pdb) when run directly;
-# drop the script directory from sys.path, nothing here imports from tests/
+# this script lives in tool/, outside the src/ package tree, so no sibling
+# directory can shadow stdlib modules when run directly;
+# drop the script directory from sys.path, nothing here imports from tool/
 if Path(__file__).resolve().parent == Path(sys.path[0] if sys.path else '').resolve():
     del sys.path[0]
 

@@ -80,15 +80,20 @@ uv run abomics align_vdj 0
 uv run abomics imgt_genelist
 ```
 
-Batch scripts are in `bin/`:
+Batch scripts are in `workflows/` (number prefix = global execution order —
+see `workflows/readme.txt` for the full dependency graph):
 ```
-bash bin/0_download.sh     # IMGT/AACDB downloads
-bash bin/3_pdb_align.sh    # PDB antibody labeling
-bash bin/5a_ab_absd.sh     # ABSD pipelines
-bash bin/5b_ab_imgt.sh     # IMGT pipelines
-bash bin/5c_ab_other.sh    # SABDab/AbyBank/AACDB pipelines
-bash bin/6_ab_align.sh     # antibody numbering (igblast/align)
-bash bin/7_epitope.sh      # epitope mapping
+bash workflows/10_pdb.sh          # PDB: download, load, annotations
+bash workflows/20_pdb_chain.sh    # PDB chains (requires 10)
+bash workflows/30_uniprot.sh      # UniProt + blastp vs PDB chains (requires 20)
+bash workflows/40_absd.sh         # ABSD
+bash workflows/50_imgt.sh         # IMGT: INN, GENE-DB, igblast references
+bash workflows/55_aacdb.sh        # AACDB
+bash workflows/60_sabdab.sh       # SAbDab
+bash workflows/65_abybank.sh      # abYbank
+bash workflows/70_pdb_align.sh    # PDB antibody labeling (requires 20, 50)
+bash workflows/80_ab_align.sh     # antibody alignments (requires 40, 50)
+bash workflows/90_epitope.sh      # epitope mapping (requires 20, 30)
 ```
 
 test the environment (env vars, dependencies, cuda, database):

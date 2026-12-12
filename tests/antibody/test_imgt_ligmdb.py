@@ -2,7 +2,7 @@
 pytest -s tests/antibody/test_imgt_ligmdb.py
 '''
 import os
-from unittest import TestCase, skip
+from unittest import TestCase
 from ddt import ddt, data, unpack
 from Bio.Seq import Seq
 # from Bio.SeqRecord import SeqRecord
@@ -18,7 +18,6 @@ class TestImgtLigmdb(TestCase):
     def setUp(self):
         self.obj = ImgtLigmdb(DATA_DIR)
     
-    @skip
     def test_A00673(self):
         infile = os.path.join(DATA_DIR, 'LIGM-DB', 'A00673.dat')
         iter_block = self.obj.iter_imgt_dat(infile)
@@ -103,7 +102,6 @@ class TestImgtLigmdb(TestCase):
             '14 A', '13 C', '7 G', '11 T', '0 other;']
         assert len(record['sequence']['seq']) == 45
 
-    @skip
     def test_Z99606(self):
         infile = os.path.join(DATA_DIR, 'LIGM-DB', 'Z99606.dat')
         iter_block = self.obj.iter_imgt_dat(infile)
@@ -164,7 +162,6 @@ class TestImgtLigmdb(TestCase):
             '72 A', '88 C', '92 G', '67 T', '0 other;']
         assert len(record['sequence']['seq']) == 319
 
-    @skip
     def test_A02856(self):
         infile = os.path.join(DATA_DIR, 'LIGM-DB', 'A02856.dat')
         iter_block = self.obj.iter_imgt_dat(infile)
@@ -195,7 +192,6 @@ class TestImgtLigmdb(TestCase):
             '295 A', '185 C', '157 G', '256 T', '1 other;']
         assert len(record['sequence']['seq']) == 894
 
-    @skip
     def test_A16547(self):
         infile = os.path.join(DATA_DIR, 'LIGM-DB', 'A16547.dat')
         iter_block = self.obj.iter_imgt_dat(infile)
@@ -263,7 +259,6 @@ class TestImgtLigmdb(TestCase):
             '14 A', '13 C', '7 G', '11 T', '0 other;']
         assert len(record['sequence']['seq']) == 60
 
-    @skip
     def test_AF173903(self):
         infile = os.path.join(DATA_DIR, 'LIGM-DB', 'AF173903.dat')
         iter_block = self.obj.iter_imgt_dat(infile)

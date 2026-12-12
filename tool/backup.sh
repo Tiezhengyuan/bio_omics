@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 
 # example: 
-# bash bin/backup.sh mysql
+# bash tool/backup.sh mysql
 
 name=$1
 BK_DIR="/home/yuan/output/backup_mysql"
@@ -23,5 +23,5 @@ elif [ "$name" = "output-predict" ]; then
     echo "Try to backup ${OUTPUT_DIR}/predict to ${RSYNC_DIR}..."
     rsync -avzh --progress --delete ${OUTPUT_DIR}/predict ${RSYNC_DIR}/output/
 else
-    echo "arguments should be mysql|rsync-mysql|pdb-data."
+    echo "arguments should be mysql|output-pdb|output-predict."
 fi

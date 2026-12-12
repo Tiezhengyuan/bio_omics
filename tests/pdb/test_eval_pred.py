@@ -3,9 +3,14 @@
 '''
 import os
 import sys
+from pathlib import Path
+from unittest import skipUnless
 
 from ..helper import *
 from src.bioomics import EvalPred
+
+# MM-align++ binary compiled from zhanggroup.org source (see tests/simulation)
+MMALIGN_DIR = Path(src_dir, 'bioomics', 'tools', 'external')
 
 @ddt
 class TestEvalPred(TestCase):
@@ -17,17 +22,16 @@ class TestEvalPred(TestCase):
         if bin_dir not in os.environ.get('PATH', ''):
             os.environ['PATH'] = os.pathsep.join([bin_dir, os.environ.get('PATH', '')])
 
-    @skip
+    @skipUnless((MMALIGN_DIR / 'MMalign').exists(), 'MMalign not available')
     @data(
         # identical chain seq but different experimental data
         ['103M_0_A_0.pdb', '8F9I_0_A_0.pdb'],
     )
     @unpack
     def test_tmalign(self, pdb1, pdb2):
-        bin_dir = '/home/yuan/bio/TMalign-20180426/'
         pdb1 = os.path.join(DATA_DIR, 'PDB',  pdb1)
         pdb2 = os.path.join(DATA_DIR, 'PDB',  pdb2)
-        res = EvalPred().TMalign(bin_dir, pdb1, pdb2)
+        res = EvalPred(MMALIGN_DIR).TMalign(pdb1, pdb2)
         assert res['TM1'] == res['TM2']
 
     @data(
