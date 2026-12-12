@@ -7,6 +7,9 @@ import os
 import pandas as pd
 import subprocess
 
+__all__ = ['Anarci']
+
+
 class Anarci:
 
     def __init__(self, outdir:str=None, verbose:bool=None):

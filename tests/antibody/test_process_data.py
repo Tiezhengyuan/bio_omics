@@ -1,21 +1,22 @@
 '''
-Unit tests for src/bioomics/antibody/process_data.py (ProcessData)
+Unit tests for src/bioomics/abomics/process_data.py (ProcessData)
 All filesystem work happens in temporary directories.
 '''
 import json
 import os
 import shutil
 import tempfile
+from pathlib import Path
 
 from ..helper import *
 
-from src.bioomics.antibody.process_data import ProcessData
+from src.bioomics.abomics.process_data import ProcessData
 
 
 class TestProcessData(TestCase):
 
     def setUp(self):
-        self.tmp_dir = tempfile.mkdtemp()
+        self.tmp_dir = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp_dir, ignore_errors=True)
         self.pd = ProcessData(self.tmp_dir)
 
@@ -27,7 +28,7 @@ class TestProcessData(TestCase):
         self.assertTrue(ProcessData(self.tmp_dir, True).verbose)
 
     def test_init_dir_creates_nested(self):
-        new_dir = os.path.join(self.tmp_dir, 'a', 'b')
+        new_dir = self.tmp_dir / 'a' / 'b'
         self.assertIs(ProcessData.init_dir(new_dir), True)
         self.assertTrue(os.path.isdir(new_dir))
 
@@ -35,8 +36,8 @@ class TestProcessData(TestCase):
         self.assertIs(ProcessData.init_dir(self.tmp_dir), True)
 
     def test_init_dir_nested_file_blocks_creation(self):
-        blocked = os.path.join(self.tmp_dir, 'f.json', 'sub')
-        with open(os.path.join(self.tmp_dir, 'f.json'), 'w') as f:
+        blocked = self.tmp_dir / 'f.json' / 'sub'
+        with open(self.tmp_dir / 'f.json', 'w') as f:
             f.write('{}')
         self.assertIs(ProcessData.init_dir(blocked), False)
 
@@ -51,8 +52,8 @@ class TestProcessData(TestCase):
             f.write('x')
         res = sorted(ProcessData.recursive_files(self.tmp_dir))
         self.assertEqual(res, [
-            os.path.join(self.tmp_dir, 'a.txt'),
-            visible,
+            self.tmp_dir / 'a.txt',
+            self.tmp_dir / 'sub' / 'a.txt',
         ])
 
     def test_scan_text(self):
@@ -89,13 +90,13 @@ class TestProcessData(TestCase):
         self.assertIs(res, False)
 
     def test_load_data(self):
-        existing = os.path.join(self.tmp_dir, 'exists.json')
+        existing = self.tmp_dir / 'exists.json'
         ProcessData.save_json({'k': 'v'}, existing)
         # existing file is loaded and merged into self.data
         self.assertEqual(self.pd.load_data(existing, {'d': 0}), {'k': 'v'})
         self.assertEqual(self.pd.data, {'k': 'v'})
         # missing file falls back to the default
-        missing = os.path.join(self.tmp_dir, 'missing.json')
+        missing = self.tmp_dir / 'missing.json'
         self.assertEqual(self.pd.load_data(missing, {'d': 0}), {'d': 0})
 
     def test_retrieve_data(self):

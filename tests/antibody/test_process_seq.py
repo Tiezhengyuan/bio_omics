@@ -8,7 +8,7 @@ import os
 
 from ..helper import *
 
-from src.bioomics.antibody.process_seq import ProcessSeq
+from src.bioomics.abomics.process_seq import ProcessSeq
 
 
 @ddt

@@ -4,7 +4,10 @@ entity is proteins with epitopes
 '''
 from .iedb import IEDB
 from common.integrate_data import IntegrateData
-from ..protein.protein_meta import ProteinMeta
+from bioomics.protein.protein_meta import ProteinMeta
+
+__all__ = ['IEDBEpitope']
+
 
 class IEDBEpitope(IEDB):
     key = 'accession'

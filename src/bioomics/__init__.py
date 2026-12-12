@@ -3,7 +3,10 @@ from common import *
 from .database import *
 
 from .NCBI import *
-from .antibody import *
+from .abomics.iedb import IEDB
+from .abomics.iedb_antigen import IEDBAntigen
+from .abomics.iedb_epitope import IEDBEpitope
+from .abomics.anarci import Anarci
 from .UniProt import *
 from .PDB import *
 from .protein import *

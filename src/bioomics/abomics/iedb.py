@@ -10,6 +10,9 @@ from common import Dir
 from common.connector.conn_http import ConnHTTP
 
 
+__all__ = ['IEDB']
+
+
 class IEDB:
     url = "https://www.iedb.org"
     source = "IEDB"

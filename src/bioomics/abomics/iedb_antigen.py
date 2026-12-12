@@ -9,6 +9,9 @@ from common import Dir
 from common.integrate_data import IntegrateData
 from .iedb import IEDB
 
+__all__ = ['IEDBAntigen']
+
+
 class IEDBAntigen(IEDB):
     key = 'accession'
 
