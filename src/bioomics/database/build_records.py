@@ -2,7 +2,7 @@
 records reday for table insertion
 '''
 import os
-from ..common import ProcessPickle
+from common import ProcessPickle
 from ..PDB import Pdb
 from ..protein import ParseBlastXml, ParseIgblast
 from ..UniProt import ParseDatRecord

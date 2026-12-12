@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 import time
 
-from ..common.dir import Dir
+from common.dir import Dir
 
 # wwPDB archive rsync servers, tried in order
 # rsync.rcsb.org: RCSB (USA), serves module ftp_data on port 33444

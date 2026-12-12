@@ -5,8 +5,8 @@ antigen --- eptope --- BCR/TCR/BCell/TCell/MHC
 '''
 import os
 
-from ..common import Dir
-from ..common.integrate_data import IntegrateData
+from common import Dir
+from common.integrate_data import IntegrateData
 from .iedb import IEDB
 
 class IEDBAntigen(IEDB):

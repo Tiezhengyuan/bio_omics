@@ -3,7 +3,7 @@ build data mapping of epitopes from IEDB
 entity is proteins with epitopes
 '''
 from .iedb import IEDB
-from ..common.integrate_data import IntegrateData
+from common.integrate_data import IntegrateData
 from ..protein.protein_meta import ProteinMeta
 
 class IEDBEpitope(IEDB):

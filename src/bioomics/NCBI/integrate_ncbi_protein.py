@@ -1,10 +1,10 @@
 import os
-from ..common.concurrency import multi_threads
+from common.concurrency import multi_threads
 
 from .ncbi import NCBI
 from .parse_id import ParseID
 from .integrate import Integrate
-from ..common.integrate_data import IntegrateData
+from common.integrate_data import IntegrateData
 
 
 class IntegrateNCBIProtein(Integrate):

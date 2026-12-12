@@ -7,7 +7,7 @@ import os
 from typing import Iterable
 
 from .query_complex import QueryComplex
-from ..common.dir import Dir
+from common.dir import Dir
 
 class FilterDb:
     def __init__(self, data_dir:str, verbose:bool=False):

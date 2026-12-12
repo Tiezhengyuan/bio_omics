@@ -3,7 +3,7 @@ import pandas as pd
 from Bio import SeqIO
 from pathlib import Path
 
-from ..common import Utils, ProcessJson, ParseText
+from common import Utils, ProcessJson, ParseText
 from .process_seq import ProcessSeq
 
 class ParseIgblast:

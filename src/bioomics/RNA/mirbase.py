@@ -7,7 +7,7 @@ from io import StringIO
 import lxml.html as html
 from urllib.request import urlopen
 
-from ..common import Dir
+from common import Dir
 
 class Mirbase:
     url = 'https://mirbase.org/download/CURRENT/'

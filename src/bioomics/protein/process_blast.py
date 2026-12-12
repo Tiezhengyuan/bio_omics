@@ -5,7 +5,7 @@ install blast
 '''
 from pathlib import Path
 import subprocess
-from ..common import Dir
+from common import Dir
 
 class ProcessBlast:
 

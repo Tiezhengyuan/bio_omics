@@ -6,7 +6,7 @@ from Bio.Phylo.TreeConstruction import DistanceCalculator
 from Bio import AlignIO
 import pandas as pd
 
-from ..common import Dir
+from common import Dir
 
 class CalPhylo:
 

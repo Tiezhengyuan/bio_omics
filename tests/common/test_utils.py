@@ -66,9 +66,9 @@ class TestUtils(TestCase):
         with mock.patch.dict(os.environ, {'DATA_HOSTNAME': ''}):
             self.assertFalse(Utils.copy_data('/tmp/nowhere'))
 
-    @mock.patch('src.bioomics.common.utils.socket.gethostname',
+    @mock.patch('src.common.utils.socket.gethostname',
                 return_value='local-host')
-    @mock.patch('src.bioomics.common.utils.subprocess.run')
+    @mock.patch('src.common.utils.subprocess.run')
     @mock.patch.dict(os.environ, {
         'DATA_HOSTNAME': 'remote-host',
         'DATA_HOST_USER': 'datauser',
@@ -81,15 +81,15 @@ class TestUtils(TestCase):
         self.assertIn('rsync', cmd)
         self.assertIn('datauser@remote-host:/data/out/', cmd)
 
-    @mock.patch('src.bioomics.common.utils.socket.gethostname',
+    @mock.patch('src.common.utils.socket.gethostname',
                 return_value='remote-host')
     @mock.patch.dict(os.environ, {'DATA_HOSTNAME': 'remote-host'})
     def test_copy_data_identical_hostname(self, m_hostname):
         self.assertFalse(Utils.copy_data('/data/out'))
 
-    @mock.patch('src.bioomics.common.utils.socket.gethostname',
+    @mock.patch('src.common.utils.socket.gethostname',
                 return_value='local-host')
-    @mock.patch('src.bioomics.common.utils.subprocess.run',
+    @mock.patch('src.common.utils.subprocess.run',
                 side_effect=subprocess.CalledProcessError(1, 'rsync'))
     @mock.patch.dict(os.environ, {
         'DATA_HOSTNAME': 'remote-host',
