@@ -3,6 +3,7 @@ from common import *
 from .database import *
 
 from .NCBI import *
+from .IMGT import *
 from .abomics.iedb import IEDB
 from .abomics.iedb_antigen import IEDBAntigen
 from .abomics.iedb_epitope import IEDBEpitope

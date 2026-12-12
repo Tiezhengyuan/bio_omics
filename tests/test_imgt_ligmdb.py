@@ -7,7 +7,7 @@ from ddt import ddt, data, unpack
 from Bio.Seq import Seq
 # from Bio.SeqRecord import SeqRecord
 
-from src.bioomics.abomics.imgt_ligmdb import ImgtLigmdb
+from src.bioomics.IMGT.imgt_ligmdb import ImgtLigmdb
 
 TESTS_DIR = os.path.dirname(os.path.dirname(__file__))
 DATA_DIR = os.path.join(TESTS_DIR, 'data', 'IMGT')

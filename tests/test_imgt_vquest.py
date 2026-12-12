@@ -7,7 +7,7 @@ from unittest import TestCase
 
 from Bio import SeqIO
 
-from src.bioomics.abomics import ImgtVquest
+from src.bioomics.IMGT import ImgtVquest
 
 
 class TestImgtVquest(TestCase):

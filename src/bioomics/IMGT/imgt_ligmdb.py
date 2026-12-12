@@ -1,7 +1,10 @@
 import os
 import re
 
-from .process_data import ProcessData
+from bioomics.abomics.process_data import ProcessData
+
+__all__ = ['ImgtLigmdb']
+
 
 class ImgtLigmdb(ProcessData):
 

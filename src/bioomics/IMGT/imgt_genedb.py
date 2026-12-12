@@ -27,8 +27,11 @@ import os
 import pandas as pd
 
 from .imgt import Imgt
-from .process_igblast import ProcessIgblast
-from .process_data import ProcessData
+from bioomics.abomics.process_igblast import ProcessIgblast
+from bioomics.abomics.process_data import ProcessData
+
+__all__ = ['ImgtGenedb']
+
 
 class ImgtGenedb(Imgt):
 

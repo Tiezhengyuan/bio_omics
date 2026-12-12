@@ -6,6 +6,9 @@ from pathlib import Path
 import re
 import gzip
 
+__all__ = ['ParseImgtAnnot']
+
+
 class ParseImgtAnnot:
 
     def __init__(self, infile:Path):

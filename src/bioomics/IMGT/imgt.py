@@ -3,9 +3,12 @@ import re
 import requests
 import pandas as pd
 
-from .parse_xml import ParseXml
-from .process_data import ProcessData
-from .process_seq import ProcessSeq
+from bioomics.abomics.parse_xml import ParseXml
+from bioomics.abomics.process_data import ProcessData
+from bioomics.abomics.process_seq import ProcessSeq
+
+__all__ = ['Imgt']
+
 
 class Imgt:
     url = 'https://www.imgt.org/'

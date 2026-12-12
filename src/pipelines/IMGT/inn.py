@@ -8,7 +8,7 @@ functions:
 '''
 
 from src.ab_helper import *
-from bioomics.abomics import PullData
+from bioomics.IMGT import PullData
 
 def build(data_iter, meta):
     names = ('inn_number', 'cas_number', 'common_name', 'inn_name',

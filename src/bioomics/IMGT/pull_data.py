@@ -2,6 +2,9 @@ from pathlib import Path
 
 from .parse_imgt_annot import ParseImgtAnnot
 
+__all__ = ['PullData']
+
+
 class PullData:
     def __init__(self, data_dir:Path, meta):
         self.data_dir = data_dir

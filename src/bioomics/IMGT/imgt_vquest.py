@@ -5,8 +5,11 @@ from pathlib import Path
 import re
 import requests
 
-from .dir import Dir
-from .process_data import ProcessData
+from bioomics.abomics.dir import Dir
+from bioomics.abomics.process_data import ProcessData
+
+__all__ = ['ImgtVquest']
+
 
 class ImgtVquest(ProcessData):
     url = 'https://www.imgt.org'
