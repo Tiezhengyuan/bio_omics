@@ -168,3 +168,9 @@ cython_debug/
 # pixi environments
 .pixi/*
 !.pixi/config.toml
+
+# merged from antibody_omics
+venv/
+tests/results/
+data/
+src/bioomics/database/*.csv

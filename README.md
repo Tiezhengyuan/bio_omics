@@ -61,3 +61,38 @@ sudo rm -rf ~/bio/mysql/*
 docker compose up -d
 ```
 
+# antibody_omics (merged)
+
+Antibody sequences, labeling, numbering, etc. The former
+`~/bio/antibody_omics` repository was merged into this repository
+(git history preserved).
+
+Antibody databases covered:
+- IEDB, IMGT, ABSD, SABDab, AbyBank, AACDB
+
+### usage
+
+Run antibody pipelines with the `abomics` command (same dispatcher as `bomics`):
+```
+uv run abomics <pipeline name> [...]
+# e.g.
+uv run abomics align_vdj 0
+uv run abomics imgt_genelist
+```
+
+Batch scripts are in `bin/`:
+```
+bash bin/0_download.sh     # IMGT/AACDB downloads
+bash bin/1a_ab_absd.sh     # ABSD pipelines
+bash bin/1b_ab_imgt.sh     # IMGT pipelines
+bash bin/1c_ab_other.sh    # SABDab/AbyBank/AACDB pipelines
+bash bin/2_ab_align.sh     # antibody numbering (igblast/align)
+bash bin/3_pdb_align.sh    # PDB antibody labeling
+bash bin/4_epitope.sh      # epitope mapping
+```
+
+test the antibody environment (env vars, paths, tools, database):
+```
+uv run test-env-ab
+```
+

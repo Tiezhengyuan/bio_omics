@@ -25,10 +25,6 @@ pool = {
     'pdb_proseq': 'pdb.pdb_proseq',
     'chain_pdb': 'pdb.chain_pdb',
 
-    # dynamics: equal_seq_rmsd moved to structure_profiling:
-    #   see ~/bio/structure_profiling/src/pipelines/dynamics/equal_seq_rmsd.py
-    #   run: sp equal_seq_rmsd (see ~/bio/structure_profiling/bin/5_qc.sh)
-
     # uniprot
     'download_uniprot': 'uniprot.download_uniprot',
     'uniprot': 'uniprot.uniprot',
@@ -42,23 +38,67 @@ pool = {
     'meta_blastp5': 'uniprot.meta_blastp5',
     'align_uniprot': 'uniprot.align_uniprot',
 
-    # dynamics: combo2..5 moved to structure_profiling
+    # antibody: ABSD (merged from antibody_omics)
+    'download_absd': 'ABSD.download_absd',
+    'absd': 'ABSD.absd',
+    'absd_record': 'ABSD.absd_record',
+    'absd_source': 'ABSD.absd_source',
+    'absd_proseq': 'ABSD.absd_proseq',
 
-    # align
-    # meta_blastp5, align_uniprot moved to uniprot
-    # align_vdj/vfrag/vregion/dregion/jregion, label_antibody moved to antibody_omics
+    # antibody: IMGT
+    'inn': 'IMGT.inn',
+    'inn_seq': 'IMGT.inn_seq',
+    'inn_region': 'IMGT.inn_region',
+    'inn_cdomain': 'IMGT.inn_cdomain',
+    'inn_vdomain': 'IMGT.inn_vdomain',
+    'inn_cdr': 'IMGT.inn_cdr',
+    'imgt_genelist': 'IMGT.imgt_genelist',
+    'imgt_gene': 'IMGT.imgt_gene',
+    'imgt_geneseq': 'IMGT.imgt_geneseq',
+    'imgt_vquest_ref': 'IMGT.imgt_vquest_ref',
+    'imgt_collect': 'IMGT.imgt_collect',
+
+    # antibody: other database
+    'aacdb': 'other.aacdb',
+    'sabdab': 'other.sabdab',
+    'sabdab_chain': 'other.sabdab_chain',
+    'abybank': 'other.abybank',
+
+    # antibody numbering of PDB chains
+    'align_vdj': 'align.align_vdj',
+    'align_vfrag': 'align.align_vfrag',
+    'align_vregion': 'align.align_vregion',
+    'align_dregion': 'align.align_dregion',
+    'align_jregion': 'align.align_jregion',
+    'label_antibody': 'align.label_antibody',
     # 'anarci': 'immune.anarci',
+
+    # antibody sequences (ABSD, IMGT-INN)
+    'ab_vdj': 'Ab.ab_vdj',
+    'ab_vfrag': 'Ab.ab_vfrag',
+    'ab_vregion': 'Ab.ab_vregion',
+    'ab_dregion': 'Ab.ab_dregion',
+    'ab_jregion': 'Ab.ab_jregion',
+
+    # antibody epitope
+    'pdb_epi': 'epitope.pdb_epi',
+    'uniprot_epi': 'epitope.uniprot_epi',
+
+    # collect contacts of antibody complexes
+    'collect_distance': 'collect.collect_distance',
+
+    # dynamics: equal_seq_rmsd moved to structure_profiling:
+    #   see ~/bio/structure_profiling/src/pipelines/dynamics/equal_seq_rmsd.py
+    #   run: sp equal_seq_rmsd (see ~/bio/structure_profiling/bin/5_qc.sh)
 
     # predict: af_params, af_msa, af_pred, af_summary, af_plddt, af_rmsd,
     # af_tmalign moved to structure_profiling:
     #   see ~/bio/structure_profiling/bin/6_predict.sh
 
-    
+
     # design: predict_summary, predict_plddt, predict_contacts, dist_cdr
     # predict_dist / predict_sasa moved to denovo_design:
     #   see ~/bio/denovo_design/pipelines/
-    # collect_distance moved to antibody_omics:
-    #   see ~/bio/antibody_omics/src/pipelines/collect/
 
     # collect_ab_distance moved to complex_contacts:
     #   see ~/bio/complex_contacts/src/pipelines/collect_ab_distance.py
@@ -68,6 +108,7 @@ pool = {
     'clean_predict': 'clean.clean_predict',
     'move': 'clean.move',
     'test': 'test',
+    'test_ab': 'test_ab',
 }
 
 def main():
