@@ -6,7 +6,8 @@
 # Next:     workflows/80_ab_align.sh
 # Usage:    bash workflows/40_absd.sh
 # ---------------------------------------------------------------------------
-set -e
+# fail fast
+set -eo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 

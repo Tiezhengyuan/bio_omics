@@ -7,7 +7,8 @@
 #           workflows/90_epitope.sh
 # Usage:    bash workflows/20_pdb_chain.sh
 # ---------------------------------------------------------------------------
-set -e
+# fail fast
+set -eo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 

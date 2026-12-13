@@ -6,7 +6,8 @@
 # Next:     workflows/20_pdb_chain.sh
 # Usage:    bash workflows/10_pdb.sh
 # ---------------------------------------------------------------------------
-set -e
+# fail fast; pipefail makes 'wget | gunzip | tar' style pipelines abort on any stage
+set -eo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 

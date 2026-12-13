@@ -127,7 +127,10 @@ def main():
     print(f"Run python script: {cmd}")
 
     # run
-    subprocess.run(cmd)
+    result = subprocess.run(cmd)
+    # propagate the exit status of the pipeline module:
+    # workflows/*.sh rely on it (set -e / parallel / wait detect failures)
+    sys.exit(result.returncode)
 
 
 if __name__ == "__main__":

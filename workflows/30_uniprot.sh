@@ -6,9 +6,20 @@
 # Next:     workflows/90_epitope.sh
 # Usage:    bash workflows/30_uniprot.sh
 # ---------------------------------------------------------------------------
-set -e
+# fail fast; pipefail makes pipelines abort on any failing stage
+set -eo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
+
+# wait for background jobs; return non-zero if ANY of them failed
+# (plain 'wait P1 P2 P3' only propagates the status of the last pid)
+wait_jobs() {
+    local fail=0 pid
+    for pid in "$@"; do
+        wait "$pid" || fail=1
+    done
+    return $fail
+}
 
 # phase 1 -- download uniprot_sprot raw data
 ${APP} download_uniprot
@@ -23,10 +34,10 @@ ${APP} uniprot_dbxrefs &
 P2=$!
 ${APP} uniprot_feature &
 P3=$!
-wait $P1 $P2 $P3
+wait_jobs $P1 $P2 $P3
 
 # phase 4 -- load sequences to proseq_400, proseq_1000 or proseq_long
-echo 'load sequence to proseq_400, proseq_1000 or prseq_long'
+echo 'load sequence to proseq_400, proseq_1000 or proseq_long'
 ${APP} uniprot_proseq
 
 # phase 5 -- build blastp database

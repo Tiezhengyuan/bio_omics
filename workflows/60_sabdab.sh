@@ -5,7 +5,8 @@
 # Requires: nothing (sabdab downloads the summary files itself)
 # Usage:    bash workflows/60_sabdab.sh
 # ---------------------------------------------------------------------------
-set -e
+# fail fast
+set -eo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 

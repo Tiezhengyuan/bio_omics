@@ -7,6 +7,8 @@
 #                                     databases for igblastp/blastp)
 # Usage:    bash workflows/80_ab_align.sh
 # ---------------------------------------------------------------------------
+# fail fast
+set -eo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 

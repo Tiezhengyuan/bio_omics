@@ -5,7 +5,8 @@
 # Requires: nothing (abybank pulls records from the web itself)
 # Usage:    bash workflows/65_abybank.sh
 # ---------------------------------------------------------------------------
-set -e
+# fail fast
+set -eo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 

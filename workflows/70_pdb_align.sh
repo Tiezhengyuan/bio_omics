@@ -6,6 +6,8 @@
 #           workflows/50_imgt.sh      (igblastp/blastp V/D/J reference databases)
 # Usage:    bash workflows/70_pdb_align.sh
 # ---------------------------------------------------------------------------
+# fail fast
+set -eo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 
