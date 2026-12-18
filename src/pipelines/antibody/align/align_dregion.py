@@ -10,7 +10,7 @@ function:
     - build table pdb and insert D-region into table align_dregion
 '''
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics import ParseBlastXml
 
 @header

@@ -3,12 +3,12 @@
 # 10. PDB — download raw structures, load pdb/meta_pdb, annotations, B-factor
 # Pipeline: src/pipelines/pdb/
 # Requires: nothing (downloads raw PDB itself; needs ~500GB free space)
-# Next:     workflows/20_pdb_chain.sh
-# Usage:    bash workflows/10_pdb.sh
+# Next:     workflows/L1/20_pdb_chain.sh
+# Usage:    bash workflows/L1/10_pdb.sh
 # ---------------------------------------------------------------------------
 # fail fast; pipefail makes 'wget | gunzip | tar' style pipelines abort on any stage
 set -eo pipefail
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 
 # phase 1 -- download raw PDB (and mmCIF optionally)

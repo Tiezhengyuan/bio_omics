@@ -12,7 +12,7 @@ functions:
     - put meta data to table ab_vdj
 '''
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics import ProcessIgblast, ProcessBlast, ProcessFasta
 
 @header
@@ -20,14 +20,19 @@ def retrieve(params, meta):
     min_id = int(params['chunk_size']) * int(params['group_no'])
     max_id = min_id + int(params['chunk_size'])
     table_name = params['table_name']
+    # skip only rows already present under the same (proseq_name, seq_id) key;
+    # a bare seq_id NOT IN() would wrongly mask sequences whose numeric id
+    # collides with any other row (proseq_* tables each have their own id space)
     query = f"""
-        SELECT proseq_name, seq_id, seq
-        FROM view_proseq
-        WHERE seq_id >= {min_id} AND seq_id < {max_id}
-            AND seq IS NOT NULL
-            AND source IN ('ABSD', 'IMGT-INN')
-            AND seq_id NOT IN(
-                SELECT seq_id FROM {table_name}
+        SELECT v.proseq_name, v.seq_id, v.seq
+        FROM view_proseq v
+        WHERE v.seq_id >= {min_id} AND v.seq_id < {max_id}
+            AND v.seq IS NOT NULL
+            AND v.source IN ('ABSD', 'IMGT-INN')
+            AND NOT EXISTS(
+                SELECT 1 FROM {table_name} t
+                WHERE t.proseq_name = v.proseq_name
+                    AND t.seq_id = v.seq_id
             )
     ;"""
     rows = QueryComplex(params['verbose']).list_data(query)

@@ -7,7 +7,7 @@ function:
     - synchronize PDB/UniProt/alignments with data in database COMPLEX.
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import Uniprot, ParseDatRecord
 
 def get_record(params, meta):

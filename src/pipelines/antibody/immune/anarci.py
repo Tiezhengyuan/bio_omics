@@ -10,7 +10,7 @@ functions:
     - put numbering output to ab_anarci
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import Anarci
 
 @header

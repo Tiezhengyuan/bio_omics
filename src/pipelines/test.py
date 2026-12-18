@@ -12,7 +12,7 @@ function:
 '''
 
 import time
-from src.common.helper import *
+from bioomics.helper import *
 
 def main():
     params = {

@@ -2,14 +2,14 @@
 # ---------------------------------------------------------------------------
 # 20. PDB chains — split structures into chains, export chain sequences
 # Pipeline: src/pipelines/pdb/
-# Requires: workflows/10_pdb.sh       (tables pdb, meta_pdb + raw structures)
-# Next:     workflows/30_uniprot.sh, workflows/70_pdb_align.sh,
-#           workflows/90_epitope.sh
-# Usage:    bash workflows/20_pdb_chain.sh
+# Requires: workflows/L1/10_pdb.sh       (tables pdb, meta_pdb + raw structures)
+# Next:     workflows/L1/30_uniprot.sh, workflows/L2/70_pdb_align.sh,
+#           workflows/L2/90_epitope.sh
+# Usage:    bash workflows/L1/20_pdb_chain.sh
 # ---------------------------------------------------------------------------
 # fail fast
 set -eo pipefail
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 
 # phase 1 -- identify chains (require table pdb)

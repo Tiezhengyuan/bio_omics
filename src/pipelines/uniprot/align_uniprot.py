@@ -9,7 +9,7 @@ functions:
     - pust alignment results of blastp into align_uniprot
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import ParseBlastXml
 
 @header

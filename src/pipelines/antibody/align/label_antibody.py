@@ -9,7 +9,7 @@ function:
     - identify protein and insert data into table label_chain
     - identify complex and insert data into table label_complex
 '''
-from src.common.ab_helper import *
+from bioomics.helper import *
 import sys
 import pandas as pd
 from bioomics.antibody import QueryAntibody

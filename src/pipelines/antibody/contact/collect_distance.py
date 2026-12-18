@@ -9,7 +9,7 @@ function:
     - collect distance meta of antibody in antibody-antigen complex
     - count contacts of Ca at cutoff pool
 '''
-from src.common.ab_helper import *
+from bioomics.helper import *
 import pandas as pd
 
 from contacts.common import ProcessPickle

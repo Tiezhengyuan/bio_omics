@@ -6,7 +6,7 @@ functions:
     - add new UniProt sequences into proseq_* tables
     - parse uniprot.uniprot_acc with view_proseq.seq_id
 '''
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import TABLE_COLUMNS
 
 def retrieve(params):

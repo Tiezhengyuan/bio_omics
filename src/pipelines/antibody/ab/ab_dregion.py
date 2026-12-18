@@ -9,7 +9,7 @@ function:
     - parase alignment and insert D-region into table ab_dregion
 '''
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics import ParseBlastXml
 
 @header
@@ -18,11 +18,13 @@ def retrieve(params, meta):
     max_id = min_id + int(params['chunk_size'])
     table_name = params['table_name']
     query = f"""
-        SELECT d_aln FROM ab_vdj a
-        WHERE seq_id >= {min_id} AND seq_id < {max_id}
+        SELECT a.proseq_name, a.seq_id, d_aln FROM ab_vdj a
+        WHERE a.seq_id >= {min_id} AND a.seq_id < {max_id}
+            AND a.d_aln IS NOT NULL
             AND NOT EXISTS (
                 SELECT 1 FROM {table_name} b
-                WHERE a.seq_id = b.query_id
+                WHERE b.proseq_name = a.proseq_name
+                    AND b.query_id = a.seq_id
             )
     ;"""
     rows = QueryComplex(params['verbose']).list_data(query)
@@ -38,6 +40,7 @@ def build(row_iter, params, meta):
         for hit in hits:
             meta['hits'] += 1
             item = {
+                'proseq_name': row['proseq_name'],
                 'query_id': hit['query'],
                 'evalue': hit.get('evalue'),
                 'bit_score': hit.get('bit_score'),
@@ -64,7 +67,7 @@ if __name__ == "__main__":
     params.update({
         'chunk_size': 10_000,
         'table_name': 'ab_dregion',
-        'table_cols': ['query_id', 'hit_id', 'organism', 'evalue', 'bit_score',
+        'table_cols': ['proseq_name', 'query_id', 'hit_id', 'organism', 'evalue', 'bit_score',
             'identities', 'query_len', 'align_len', 'query_start', 'query_end',
             'query_seq', 'match_seq', 'sbjct_seq', 'sbjct_start', 'sbjct_end',],
     })

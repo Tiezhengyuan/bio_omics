@@ -9,7 +9,7 @@ function:
     - put path of predict pdb into uniprot_af
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import Dir
 
 def search_data(params, meta):

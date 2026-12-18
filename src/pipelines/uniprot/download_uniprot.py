@@ -7,7 +7,7 @@ function:
     - download data from ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import DownloadUniprot
        
    

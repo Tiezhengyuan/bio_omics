@@ -1,5 +1,14 @@
 '''
 set imports required by all pipelines
+
+merged from the former src/common/helper.py (pdb/uniprot pipelines) and
+src/common/ab_helper.py (antibody pipelines), then moved into bioomics:
+1. params is the union of both former parameter sets
+   (pdb/uniprot: pdb_group, tools_dir, rawdata_uniprot_dir;
+    antibody: group_no, chunk_size, igblast_bin, absd_dir, imgt_dir)
+2. header() handles both group keys (pdb_group / group_no)
+3. validate_data() and footer() keep the implementations of the former
+   helper.py (the ab_helper variants had no callers)
 '''
 from collections import defaultdict
 from datetime import datetime
@@ -18,10 +27,14 @@ import subprocess
 import torch
 
 # load env
-# src/common/helper.py -> src
-src_dir = os.path.dirname(os.path.dirname(__file__))
-if src_dir not in sys.path:
-    sys.path.append(src_dir)
+# src/bioomics/helper.py -> src
+src_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+bioomics_path = src_dir # former ab_helper name
+# external project imported by pipelines/antibody/contact
+contacts_path = '/home/yuan/bio/complex_contacts/src'
+for _path in (src_dir, contacts_path):
+    if _path not in sys.path:
+        sys.path.append(_path)
 
 project_dir = os.path.dirname(src_dir)
 env_file = os.path.join(project_dir, '.env')
@@ -31,18 +44,25 @@ load_dotenv(env_file)
 from bioomics.database import BuildComplex, UpdateComplex, QueryComplex, DeleteComplex
 
 
-# initiate parameters
+# initiate parameters: union of the former helper.py and ab_helper.py
 params = {
     'host': socket.gethostname(),
-    'pdb_group': sys.argv[1] if len(sys.argv) > 1 else None,
     'verbose': True if os.getenv('verbose') == 'true' else False,
+    'gpu': torch.cuda.is_available(),
     'rawdata_dir': Path(os.getenv('rawdata_dir')),
     'output_dir': Path(os.getenv('output_dir')),
+    # pdb/uniprot pipelines (former helper.py)
+    'pdb_group': sys.argv[1] if len(sys.argv) > 1 else None,
     'tools_dir': Path(os.getenv('tools_dir')),
-    'gpu': torch.cuda.is_available(),
+    # antibody pipelines (former ab_helper.py)
+    'chunk_size': 100,
+    'group_no': sys.argv[1] if len(sys.argv) > 1 else None,
+    'igblast_bin': Path(os.getenv('igblast_bin')),
 }
 params['rawdata_pdb_dir'] = params['rawdata_dir'] / 'pdb'
 params['rawdata_uniprot_dir'] = params['rawdata_dir'] / 'UniProt'
+params['absd_dir'] = params['rawdata_dir'] / 'ABSD'
+params['imgt_dir'] = params['rawdata_dir'] / 'IMGT'
 params['output_pdb_dir'] = params['output_dir'] / 'pdb'
 params['output_protein_dir'] = params['output_dir'] / 'protein'
 params['simulate_dir'] = params['output_dir'] / 'simulate'
@@ -93,15 +113,21 @@ def add_params(params:dict={}):
     return params
 
 def header(func):
+    '''
+    unified decorator of the former helper.header (pdb_group) and
+    ab_helper.header (group_no)
+    '''
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
         params, meta = args
         pdb_group = params.get('pdb_group')
+        group_no = params.get('group_no')
         table = params.get('table_name')
         print("#########\n")
-        print(f"pdb group = {pdb_group}")
+        print(f"pdb group = {pdb_group if pdb_group is not None else group_no}")
         print(f"Try to retrieve data from {table}...")
         meta['pdb_group'] = pdb_group
+        meta['group_no'] = group_no
         meta['host'] = socket.gethostname()
         result = func(*args, **kwargs)
         return result

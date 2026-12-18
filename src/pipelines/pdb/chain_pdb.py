@@ -9,7 +9,7 @@ note:
     - only include model.id=0 currently
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import Pdb
 
 @header

@@ -1,26 +1,41 @@
 '''
+requirements:
+    - workflows/L1/30_uniprot.sh (tables uniprot, uniprot_proseq)
+    - epitope predictor projects ready (epi_ann_dir / epi_rnn_dir / epi_esm_dir in .env)
 example: 
     - parallel -j8 bomics uniprot_epi ::: {0..241}
     - bomics uniprot_epi 0
+partition:
+    - by uniprot_proseq.seq_id ranges: chunk_size * group_no (like antibody/ab/ab_vdj),
+      NOT pdb_group; {0..241} x chunk_size 10_000 covers the current max seq_id 1,549,471
 functions:
-    - epitope mapping of uniprot-sprot proteins
+    - epitope mapping of uniprot-sprot proteins (full-length uniprot.pro_seq)
+    - per-protein fasta written into output_protein_dir, predictors ANN/RNN/ESM
+    - records go to table uniprot_epi (uniprot_acc, predictor, relative_outdir)
 '''
 import json
-from src.common.ab_helper import *
+from bioomics.helper import *
+from bioomics import ProcessFasta
 from bioomics.antigen import EpitopeMapping
+
+def seq_id_range(params):
+    min_id = int(params['chunk_size']) * int(params['group_no'])
+    max_id = min_id + int(params['chunk_size'])
+    return min_id, max_id
 
 @header
 def validate_dir_row(params, meta):
     group_no = params['group_no']
     table_name = params['table_name']
     col_name = 'relative_outdir'
+    min_id, max_id = seq_id_range(params)
     # scan no existing files
     print(f"Scan {table_name}.{col_name}, group={group_no}.", end=' ')
     query = f"""
-        SELECT S.predictor, S.{col_name}
+        SELECT S.{col_name}
         FROM {table_name}  S
-        LEFT JOIN view_pdb_chain P ON S.chain_id = P.chain_id
-        WHERE P.pdb_group = {group_no}
+        LEFT JOIN uniprot_proseq UP ON S.uniprot_acc = UP.uniprot_acc
+        WHERE UP.seq_id >= {min_id} AND UP.seq_id < {max_id}
     ;"""
     rows = QueryComplex(params['verbose']).list_data(query)
     del_pool = []
@@ -33,49 +48,53 @@ def validate_dir_row(params, meta):
     DeleteComplex(params['verbose']).remove_null_rows(table_name, col_name, del_pool)
 
 def retrieve(params, meta):
-    group_no = params['group_no']
+    min_id, max_id = seq_id_range(params)
     table_name = params['table_name']
     predictor = params['predictor']
     query = f"""
         WITH tmp AS (
-            SELECT chain_id FROM {table_name}
+            SELECT uniprot_acc FROM {table_name}
             WHERE predictor = '{predictor}'
         )
-        SELECT c.pdb_id, c.chain_id, c.chain_no, c.relative_faa
-        FROM view_pdb_chain    c
-        WHERE c.pdb_group = {group_no}
-            AND c.pro_len >= 20
-            AND c.chain_id = c.first_chain_id
+        SELECT U.uniprot_acc, U.pro_seq AS seq
+        FROM uniprot_proseq UP
+        LEFT JOIN uniprot U ON UP.uniprot_acc = U.uniprot_acc
+        WHERE UP.seq_id >= {min_id} AND UP.seq_id < {max_id}
+            AND U.pro_len >= 20
+            AND U.pro_seq IS NOT NULL
             AND NOT EXISTS (
                 SELECT 1 FROM tmp t
-                WHERE c.chain_id = t.chain_id
+                WHERE U.uniprot_acc = t.uniprot_acc
             )
     ;"""
     rows = QueryComplex(params['verbose']).list_data(query)
     meta[f"{predictor}_rows"] = len(rows)
-    frows = []
-    for row in rows:
-        faa_file = params['output_pdb_dir'] / row['relative_faa']
-        if faa_file.is_file():
-            row['query_fasta'] = faa_file
-            frows.append(row)
-    print(f"Retrieve {len(frows)} rows")
-    return frows
+    print(f"Retrieve {len(rows)} rows")
+    return rows
 
 def run(rows, params, meta):
     em = EpitopeMapping(params)
     for row in rows:
-        endpoint = Path(params['table_name']) / row['pdb_id'][:2] / row['pdb_id'] / row['chain_id']
+        acc = row['uniprot_acc']
+        # output
+        endpoint = Path(params['table_name']) / acc[:2] / acc
         output_dir = params['output_protein_dir'] / endpoint
         output_dir.mkdir(parents=True, exist_ok=True)
+        
+        # prepare query fasta
+        faa_name = f"{acc}.faa"
+        faa_file = output_dir / faa_name
+        if params['overwrite'] or not faa_file.is_file():
+            ProcessFasta(faa_file).one_seq(row['seq'], acc)
         
         # build settings
         json_file = output_dir / 'settings.json'
         if params['verbose'] or not json_file.is_file():
             settings = {
                 "output_dir": str(output_dir),
-                'query_fasta': str(row['query_fasta']),
-                'chain_name': row['chain_no'],
+                'query_fasta': str(faa_file),
+                'chain_name': acc,
+                'sizes': params['sizes'],
             }
             with open(json_file, 'w') as f:
                 json.dump(settings, f, indent=4)
@@ -94,25 +113,25 @@ def run(rows, params, meta):
         # build record
         if done_txt.exists():
             relative_outdir = str(endpoint / params['predictor'])
-            rec = (row['chain_id'], params['predictor'], relative_outdir)
+            rec = (acc, params['predictor'], relative_outdir)
+            print(f"Try to insert {rec}.")
             meta[f"{params['predictor']}_insertion"] += 1
             yield rec
-
-
-        
 
 if __name__ == "__main__":
     params.update({
         'overwrite': False,
-        'chunk_size': 10,
+        'chunk_size': 10_000,
         'epi_ann_dir': os.getenv('epi_ann_dir'),
         'epi_rnn_dir': os.getenv('epi_rnn_dir'),
-        'table_name': 'pdb_epi',
-        'table_cols': ['chain_id', 'predictor', 'relative_outdir',],
+        'epi_esm_dir': os.getenv('epi_esm_dir'),
+        'sizes': [8, 12,],
+        'table_name': 'uniprot_epi',
+        'table_cols': ['uniprot_acc', 'predictor', 'relative_outdir',],
     }) 
     validate_dir_row(params, meta)
     
-    for predictor in ('ANN', 'RNN'):
+    for predictor in ('ANN', 'RNN', 'ESM'):
         params['predictor'] = predictor
         rows = retrieve(params, meta)
         record_iter = run(rows, params, meta)

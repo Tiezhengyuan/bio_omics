@@ -7,7 +7,7 @@ functions:
     - put data to table inn
 '''
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics.antibody import PullData
 
 def build(data_iter, meta):

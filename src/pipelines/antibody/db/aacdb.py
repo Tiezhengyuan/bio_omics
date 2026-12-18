@@ -7,7 +7,7 @@ functions:
 '''
 import pandas as pd
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 
 def retrieve_data(params, meta):
     infile = params['rawdata_dir'] / params['source'] / 'protein_table.txt'

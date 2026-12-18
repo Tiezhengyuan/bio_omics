@@ -6,7 +6,7 @@ functions:
     - build igblast db by specie or VDJ regions
 '''
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics.antibody import ImgtGenedb
 
 

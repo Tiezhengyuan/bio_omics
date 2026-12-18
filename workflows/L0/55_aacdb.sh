@@ -3,11 +3,11 @@
 # 55. AACDB — download protein_table.txt, load table aacdb
 # Pipeline: src/pipelines/antibody/db/aacdb.py
 # Requires: nothing
-# Usage:    bash workflows/55_aacdb.sh
+# Usage:    bash workflows/L0/55_aacdb.sh
 # ---------------------------------------------------------------------------
 # fail fast
 set -eo pipefail
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 
 # phase 1 -- download raw data (wget -c skips completed files)

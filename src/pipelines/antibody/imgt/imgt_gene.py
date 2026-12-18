@@ -7,7 +7,7 @@ functions:
     - build table imgt_gene
 '''
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics.antibody import ImgtGenedb
 
 def build_records(params, meta):

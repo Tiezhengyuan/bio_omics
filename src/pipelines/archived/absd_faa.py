@@ -9,7 +9,7 @@ functions:
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 
-from ..ab_helper import *
+from bioomics.helper import *
 from src.bioomics import ProcessFasta
 
 def get_data(idx, params, meta):

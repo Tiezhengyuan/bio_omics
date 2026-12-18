@@ -12,7 +12,7 @@ function:
 '''
 
 import time
-from src.common.ab_helper import *
+from bioomics.helper import *
 
 from bioomics import ProcessIgblast, ProcessBlast, ProcessFasta
 

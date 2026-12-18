@@ -2,13 +2,13 @@
 # ---------------------------------------------------------------------------
 # 70. Antibody V/D/J-region alignment + labeling of PDB chains
 # Pipeline: src/pipelines/antibody/align/
-# Requires: workflows/20_pdb_chain.sh (table pdb_faa, meta_pdb.pdb_group)
-#           workflows/50_imgt.sh      (igblastp/blastp V/D/J reference databases)
-# Usage:    bash workflows/70_pdb_align.sh
+# Requires: workflows/L1/20_pdb_chain.sh (table pdb_faa, meta_pdb.pdb_group)
+#           workflows/L0/50_imgt.sh      (igblastp/blastp V/D/J reference databases)
+# Usage:    bash workflows/L2/70_pdb_align.sh
 # ---------------------------------------------------------------------------
 # fail fast
 set -eo pipefail
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 
 echo "PDB antibody V/D/J-region alignments and labeling (COMPLEX2)"

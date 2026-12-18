@@ -3,12 +3,12 @@
 # 50. IMGT — raw downloads, INN, GENE-DB, igblast/blastp reference databases
 # Pipeline: src/pipelines/antibody/imgt/
 # Requires: nothing (downloads raw IMGT data itself)
-# Next:     workflows/70_pdb_align.sh, workflows/80_ab_align.sh
-# Usage:    bash workflows/50_imgt.sh
+# Next:     workflows/L2/70_pdb_align.sh, workflows/L2/80_ab_align.sh
+# Usage:    bash workflows/L0/50_imgt.sh
 # ---------------------------------------------------------------------------
 # fail fast; pipefail makes 'wget | gunzip | tar' abort on any failing stage
 set -eo pipefail
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 IMGT="https://www.imgt.org/download"
 RAWDATA_DIR="/home/yuan/omics/rawdata"

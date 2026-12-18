@@ -6,7 +6,7 @@ functions:
     - epitope mapping
 '''
 import json
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics.antigen import EpitopeMapping
 
 @header

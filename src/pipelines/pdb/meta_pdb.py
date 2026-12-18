@@ -8,7 +8,7 @@ example:
 function:
     - build table pdb and insert data into table meta_pdb
 '''
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import ProcessJson
 
 def get_meta_json(data, pdb_ids, params, meta):

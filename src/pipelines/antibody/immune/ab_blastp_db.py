@@ -6,7 +6,7 @@ functions:
     - build igblastp database as reference
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import ProcessFasta, ProcessBlast
 
 def pull_data(args, meta):

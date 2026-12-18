@@ -5,7 +5,7 @@ functions:
     - load ABSD meta data
 '''
 import re
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics.antibody import Absd
 
 def scan(params):

@@ -3,12 +3,12 @@
 # 40. ABSD — download raw ABS files, load tables, map proseq ids
 # Pipeline: src/pipelines/antibody/absd/
 # Requires: nothing (downloads raw data itself)
-# Next:     workflows/80_ab_align.sh
-# Usage:    bash workflows/40_absd.sh
+# Next:     workflows/L2/80_ab_align.sh
+# Usage:    bash workflows/L1/40_absd.sh
 # ---------------------------------------------------------------------------
 # fail fast
 set -eo pipefail
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 
 # phase 1 -- download raw data

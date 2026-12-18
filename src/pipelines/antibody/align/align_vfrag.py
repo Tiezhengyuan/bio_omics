@@ -10,7 +10,7 @@ function:
     - build table pdb and insert FRs and CDRs of V-region into table align_vfrag
 '''
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics import ParseIgblast
 
 @header

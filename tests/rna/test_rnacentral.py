@@ -39,7 +39,7 @@ class TestRNACentral(TestCase):
     def test_download_sequence_cached(self):
         # an existing file is returned without any FTP access
         local_file = os.path.join(DATA_DIR, 'RNACentral', 'pirbase.fasta')
-        with mock.patch('common.connector.conn_ftp.FTP') as m:
+        with mock.patch('common.conn_ftp.FTP') as m:
             m.side_effect = AssertionError('FTP must not be touched for cached files')
             local_path, got = RNACentral(DATA_DIR, False).download_sequence('pirbase.fasta')
         assert local_path == os.path.join(DATA_DIR, 'RNACentral')

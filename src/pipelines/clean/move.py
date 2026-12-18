@@ -6,7 +6,7 @@ example:
 
 
 
-from src.common.helper import *
+from bioomics.helper import *
 
 def retrieve(params, meta):
     pdb_group = params['pdb_group']

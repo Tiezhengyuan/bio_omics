@@ -8,7 +8,7 @@ functions:
  - wrap the commands for running pipelines in multi-rocessing
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import ProcessJson, PullPdb
 
 if __name__ == "__main__":

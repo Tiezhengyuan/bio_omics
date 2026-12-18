@@ -10,7 +10,7 @@ functions:
     - similarity between model and sample structure
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import EvalPred
 
 @header

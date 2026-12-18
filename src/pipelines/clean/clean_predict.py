@@ -4,7 +4,7 @@ example:
     - uv run bomics clean_predict 0
     - parallel -j8 uv run bomics clean_predict ::: {0..117}
 '''
-from src.common.helper import *
+from bioomics.helper import *
 import shutil
 
 

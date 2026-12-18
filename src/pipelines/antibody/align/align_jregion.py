@@ -10,7 +10,7 @@ function:
     - build table pdb and insert J-region into table align_jregion
 '''
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics import ParseBlastXml
 
 @header

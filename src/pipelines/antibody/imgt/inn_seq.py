@@ -4,7 +4,7 @@ example:
 functions:
     - put data to table inn_seq
 '''
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics.antibody import PullData
 
 def build(inn_data, meta):

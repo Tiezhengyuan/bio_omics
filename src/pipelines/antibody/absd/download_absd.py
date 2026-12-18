@@ -8,7 +8,7 @@ functions:
 import json
 import subprocess
 import requests
-from src.common.ab_helper import *
+from bioomics.helper import *
 
 
 def retrieve(params):

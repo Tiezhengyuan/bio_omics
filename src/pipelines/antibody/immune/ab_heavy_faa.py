@@ -6,7 +6,7 @@ functions:
     - do multiple alignment
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import AlignSeq, ProcessFasta
 
 def pull_data(args, meta):

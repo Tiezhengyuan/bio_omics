@@ -8,7 +8,7 @@ functions:
     - collect data from tables and perform MSA
 '''
 
-from ..ab_helper import *
+from bioomics.helper import *
 from bioomics import Dir, AlignSeq, CalPhylo, ProcessSeq, ProcessPickle
 
 @header

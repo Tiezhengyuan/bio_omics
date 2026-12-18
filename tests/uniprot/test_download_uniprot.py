@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ..helper import *
 from src.bioomics import DownloadUniprot
-from common.connector.conn_ftp import ConnFTP
+from common.conn_ftp import ConnFTP
 
 ENDPOINT_COMPLETE = '/pub/databases/uniprot/current_release/knowledgebase/complete'
 

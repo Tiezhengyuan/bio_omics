@@ -13,7 +13,7 @@ note:
     - only consider model.id=0
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import ProcessBlast
 
 @header

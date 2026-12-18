@@ -8,7 +8,7 @@ functions:
 '''
 import pandas as pd
 
-from ..ab_helper import *
+from bioomics.helper import *
 from src.bioomics.antibody import Absd
 
 def update_status(group_no):

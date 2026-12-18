@@ -7,7 +7,7 @@ functions:
  - update table pdb_protein
  '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import PullPdb, ProcessFasta
 
 @header

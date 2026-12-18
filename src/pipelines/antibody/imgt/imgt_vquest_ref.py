@@ -4,7 +4,7 @@ example:
 functions:
     - prepare references for Igblast
 '''
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics.antibody import ImgtVquest
 from bioomics.antibody import ProcessIgblast
 

@@ -3,7 +3,7 @@ https://rnacentral.org
 '''
 import os
 
-from common.connector.conn_ftp import ConnFTP
+from common.conn_ftp import ConnFTP
 
 
 class RNACentral(ConnFTP):

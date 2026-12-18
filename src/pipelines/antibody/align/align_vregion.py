@@ -10,7 +10,7 @@ function:
     - build table pdb and insert data into table align_vregion
 '''
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics import ParseIgblast
 
 @header

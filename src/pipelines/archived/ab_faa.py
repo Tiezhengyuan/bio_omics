@@ -9,7 +9,7 @@ functions:
 from pathlib import Path
 import math
 
-from ..ab_helper import *
+from bioomics.helper import *
 from bioomics import ProcessFasta
 
 def retrieve(params, meta):

@@ -7,7 +7,7 @@ functions:
     - put alignment to table
 '''
 
-from ..ab_helper import *
+from bioomics.helper import *
 from bioomics import ProcessFasta, ProcessBlast
 
 def pull_data(params, meta):

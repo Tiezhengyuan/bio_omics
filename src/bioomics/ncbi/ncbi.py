@@ -3,7 +3,7 @@ download data from NCIB FTP
 """
 import os
 
-from common.connector.conn_ftp import ConnFTP
+from common.conn_ftp import ConnFTP
 
 # lock the scope of groups in local version
 ANATOMY_GROUPS = ['archaea', 'bacteria', 'fungi', 'invertebrate', 'plant',

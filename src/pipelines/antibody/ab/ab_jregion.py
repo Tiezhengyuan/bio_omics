@@ -9,7 +9,7 @@ function:
     - parase alignment and insert J-region into table ab_jregion
 '''
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics import ParseBlastXml
 
 @header
@@ -18,10 +18,13 @@ def retrieve(params, meta):
     max_id = min_id + int(params['chunk_size'])
     table_name = params['table_name']
     query = f"""
-        SELECT j_aln FROM ab_vdj
-        WHERE seq_id >= {min_id} AND seq_id < {max_id}
-            AND seq_id NOT IN (
-                SELECT query_id FROM {table_name}
+        SELECT a.proseq_name, a.seq_id, j_aln FROM ab_vdj a
+        WHERE a.seq_id >= {min_id} AND a.seq_id < {max_id}
+            AND a.j_aln IS NOT NULL
+            AND NOT EXISTS (
+                SELECT 1 FROM {table_name} b
+                WHERE b.proseq_name = a.proseq_name
+                    AND b.query_id = a.seq_id
             )
     ;"""
     rows = QueryComplex(params['verbose']).list_data(query)
@@ -37,6 +40,7 @@ def build(row_iter, params, meta):
         for hit in hits:
             meta['hits'] += 1
             item = {
+                'proseq_name': row['proseq_name'],
                 'query_id': hit['query'],
                 'evalue': hit.get('evalue'),
                 'bit_score': hit.get('bit_score'),
@@ -60,7 +64,7 @@ if __name__ == "__main__":
     params.update({
         'chunk_size': 10_000,
         'table_name': 'ab_jregion',
-        'table_cols': ['query_id', 'allele_name', 'specie', 'gene_name', 'gene_family',
+        'table_cols': ['proseq_name', 'query_id', 'allele_name', 'specie', 'gene_name', 'gene_family',
             'chain_type', 'isotype', 'evalue', 'bit_score', 'identities', 'query_len',
             'align_len', 'query_start', 'query_end', 'query_seq', 'match_seq',
             'sbjct_seq', 'sbjct_start', 'sbjct_end',],

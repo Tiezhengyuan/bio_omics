@@ -16,7 +16,7 @@ note:
     - only consider model.id==0
 '''
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics import ProcessIgblast, ProcessBlast
 
 @header

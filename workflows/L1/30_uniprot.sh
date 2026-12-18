@@ -2,13 +2,13 @@
 # ---------------------------------------------------------------------------
 # 30. UniProt — download swiss-prot, load tables/annotations, blastp align
 # Pipeline: src/pipelines/uniprot/
-# Requires: workflows/20_pdb_chain.sh (meta_blastp5 aligns PDB chains)
-# Next:     workflows/90_epitope.sh
-# Usage:    bash workflows/30_uniprot.sh
+# Requires: workflows/L1/20_pdb_chain.sh (meta_blastp5 aligns PDB chains)
+# Next:     workflows/L2/90_epitope.sh
+# Usage:    bash workflows/L1/30_uniprot.sh
 # ---------------------------------------------------------------------------
 # fail fast; pipefail makes pipelines abort on any failing stage
 set -eo pipefail
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 APP="uv --directory ${REPO_DIR} run bomics"
 
 # wait for background jobs; return non-zero if ANY of them failed

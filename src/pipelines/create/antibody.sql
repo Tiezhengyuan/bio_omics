@@ -349,18 +349,20 @@ CREATE TABLE ab_vdj(
 
 DROP TABLE IF EXISTS ab_vfrag;
 CREATE TABLE ab_vfrag (
-    query_id        VARCHAR(60),
+    proseq_name     VARCHAR(10),
+    query_id        INT,
     fragment        VARCHAR(20),
     identity        FLOAT,
     seq_from        INT,
     seq_to          INT,
     seq             TEXT,
-    UNIQUE(query_id, fragment)
+    UNIQUE(proseq_name, query_id, fragment)
 );
 
 DROP TABLE IF EXISTS ab_vregion;
 CREATE TABLE ab_vregion (
-    query_id        VARCHAR(60),
+    proseq_name     VARCHAR(10),
+    query_id        INT,
     allele_name     VARCHAR(20),
     specie          VARCHAR(40),
     gene_name       VARCHAR(20),
@@ -370,12 +372,13 @@ CREATE TABLE ab_vregion (
     evalue          DOUBLE,
     bit_score       INT,
     region_names    VARCHAR(100),
-    UNIQUE(query_id)
+    UNIQUE(proseq_name, query_id)
 );
 
 DROP TABLE IF EXISTS ab_dregion;
 CREATE TABLE ab_dregion (
-    query_id        VARCHAR(60),
+    proseq_name     VARCHAR(10),
+    query_id        INT,
     query_len       INT,
     hit_id          VARCHAR(50),
     organism        VARCHAR(30),
@@ -389,12 +392,14 @@ CREATE TABLE ab_dregion (
     query_end       INT,
     sbjct_seq       VARCHAR(50),
     sbjct_start     INT,
-    sbjct_end       INT
+    sbjct_end       INT,
+    INDEX idx_ab_dregion_pq (proseq_name, query_id)
 );
 
 DROP TABLE IF EXISTS ab_jregion;
 CREATE TABLE ab_jregion (
-    query_id        VARCHAR(60),
+    proseq_name     VARCHAR(10),
+    query_id        INT,
     query_len       INT,
     allele_name     VARCHAR(20),
     specie          VARCHAR(40),
@@ -412,5 +417,6 @@ CREATE TABLE ab_jregion (
     query_end       INT,
     sbjct_seq       VARCHAR(50),
     sbjct_start     INT,
-    sbjct_end       INT
+    sbjct_end       INT,
+    INDEX idx_ab_jregion_pq (proseq_name, query_id)
 );

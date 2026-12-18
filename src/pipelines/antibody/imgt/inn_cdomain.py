@@ -5,7 +5,7 @@ functions:
     - download data from IMGT
     - put data to table inn_cdomain
 '''
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics.antibody import PullData
 
 def build(data_iter, meta):

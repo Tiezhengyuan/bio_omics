@@ -7,16 +7,16 @@ view_pdb -> view_pdb_chain -> view_pdb_uniprot
 DROP VIEW IF EXISTS view_proseq;
 CREATE VIEW view_proseq AS
     SELECT 's100' AS proseq_name, seq_id, source, seq_head, seq_len, seq, relative_faa
-    FROM proseq_400
+    FROM proseq_100
     UNION
     SELECT 's110' AS proseq_name, seq_id, source, seq_head, seq_len, seq, relative_faa
-    FROM proseq_400
+    FROM proseq_110
     UNION
     SELECT 's120' AS proseq_name, seq_id, source, seq_head, seq_len, seq, relative_faa
-    FROM proseq_400
+    FROM proseq_120
     UNION
     SELECT 's130' AS proseq_name, seq_id, source, seq_head, seq_len, seq, relative_faa
-    FROM proseq_400
+    FROM proseq_130
     UNION
     SELECT 's400' AS proseq_name, seq_id, source, seq_head, seq_len, seq, relative_faa
     FROM proseq_400

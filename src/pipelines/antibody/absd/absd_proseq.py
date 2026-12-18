@@ -4,7 +4,7 @@ example:
 functions:
     - put unique sequences to proseq_* tables
 '''
-from src.common.ab_helper import *
+from bioomics.helper import *
 
    
 def retrieve(params, seq_len):

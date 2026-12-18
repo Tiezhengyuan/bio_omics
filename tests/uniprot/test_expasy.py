@@ -3,7 +3,7 @@ Test class DownloadExpasy: FTP of ExPASy
 '''
 from ..helper import *
 from src.bioomics import DownloadExpasy
-from common.connector.conn_ftp import ConnFTP
+from common.conn_ftp import ConnFTP
 
 
 @ddt

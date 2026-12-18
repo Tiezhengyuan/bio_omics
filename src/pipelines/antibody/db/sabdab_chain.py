@@ -9,7 +9,7 @@ functions:
 import pandas as pd
 import numpy as np
 
-from src.common.ab_helper import *
+from bioomics.helper import *
 
 def retrieve(params, meta):
     query = """

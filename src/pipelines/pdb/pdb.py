@@ -8,7 +8,7 @@ function:
     - build table pdb and insert data
 '''
 
-from src.common.helper import *
+from bioomics.helper import *
 from bioomics import PullPdb, Pdb
 
 def scan(db_pdb_ids, params, meta):

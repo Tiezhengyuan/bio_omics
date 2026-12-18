@@ -3,7 +3,7 @@ functions:
     - delete empty sub-directories
 """
 
-from src.common.helper import *
+from bioomics.helper import *
 
 
 def output_pdb(params, meta):

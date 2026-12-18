@@ -5,7 +5,7 @@ example:
 functions:
     - retrieve database source
 '''
-from src.common.ab_helper import *
+from bioomics.helper import *
 from bioomics.antibody import Absd
 
 def update_status(group_no):
